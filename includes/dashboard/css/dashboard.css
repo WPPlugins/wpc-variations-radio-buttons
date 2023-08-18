@@ -1,3 +1,42 @@
+@keyframes wpc-spinner {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@-webkit-keyframes wpc-spinner {
+    to {
+        -webkit-transform: rotate(360deg);
+    }
+}
+
+.wpclever_plugins_wrapper.wpclever_plugins_loading {
+    min-height: 120px;
+    position: relative;
+}
+
+.wpclever_plugins_loading:before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 10;
+    display: block;
+    width: 30px;
+    height: 30px;
+    margin-top: -15px;
+    margin-left: -15px;
+    border-width: 4px;
+    border-style: solid;
+    border-radius: 100%;
+    border-top-color: rgba(0, 0, 0, .5);
+    border-left-color: rgba(0, 0, 0, .1);
+    border-bottom-color: rgba(0, 0, 0, .1);
+    border-right-color: rgba(0, 0, 0, .1);
+    animation: wpc-spinner 1s linear infinite;
+    -webkit-animation: wpc-spinner 1s linear infinite;
+}
+
 /* Menu */
 
 .toplevel_page_wpclever .wp-menu-image img {
@@ -70,12 +109,6 @@
 
 /* Welcome Page */
 
-.wpclever_page {
-    background-image: url('../images/wpc-bg.png');
-    background-position: center;
-    background-repeat: no-repeat;
-}
-
 .wpclever_page .card {
     border-color: #eee;
     max-width: 100%;
@@ -124,12 +157,6 @@
     display: inline-block;
     width: 100%;
     margin: 0;
-}
-
-.wpclever_settings_page .wpclever_settings_page_content a[target="_blank"]:after {
-    content: '\f504';
-    font: 400 12px/1 dashicons;
-    margin-left: 5px;
 }
 
 .wpclever_settings_page .wpclever_settings_page_content > form {

@@ -120,18 +120,16 @@ function woovr_init() {
           var _click = parseInt(_variations.attr('data-click'));
           var _selected = jQuery(data.original[0].children[data.selectedIndex]);
 
-          if (data.selectedData.value == 0) {
-            if (!_variations.find('.dd-selected .dd-desc').length) {
-              _variations.find('.dd-selected').
-                  addClass('dd-option-without-desc');
-              _variations.find('.dd-option-selected').
-                  addClass('dd-option-without-desc');
-            }
-          } else {
-            _variations.find('.dd-selected').
-                removeClass('dd-option-without-desc');
-            _variations.find('.dd-option-selected').
-                removeClass('dd-option-without-desc');
+          if (!_variations.hasClass('woovr-variations-ddslick-checked-desc')) {
+            _variations.find('.dd-selected, .dd-option').each(function() {
+              if (!jQuery(this).find('.dd-desc').length) {
+                jQuery(this).addClass('dd-option-without-desc');
+              } else {
+                jQuery(this).removeClass('dd-option-without-desc');
+              }
+            });
+
+            _variations.addClass('woovr-variations-ddslick-checked-desc');
           }
 
           woovr_do_select(_selected, _variations, _variations_form, _click);

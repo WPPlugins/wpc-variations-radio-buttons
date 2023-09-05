@@ -1,17 +1,17 @@
 /* Hide default variations */
-.woovr-active .variations_form .variations, .woovr-variations + .variations {
+.woovr-active form.variations_form .variations, .woovr-variations + .variations {
     display: none;
 }
 
-.woovr-active.woovr-show-price .variations_form .single_variation .woocommerce-variation-price {
+.woovr-active.woovr-show-price form.variations_form .single_variation .woocommerce-variation-price {
     display: none !important;
 }
 
-.woovr-active.woovr-show-description .variations_form .single_variation .woocommerce-variation-description {
+.woovr-active.woovr-show-description form.variations_form .single_variation .woocommerce-variation-description {
     display: none !important;
 }
 
-.woovr-active.woovr-show-availability .variations_form .single_variation .woocommerce-variation-availability {
+.woovr-active.woovr-show-availability form.variations_form .single_variation .woocommerce-variation-availability {
     display: none !important;
 }
 

@@ -3,7 +3,7 @@
  * Plugin Name: WPC Variations Radio Buttons for WooCommerce
  * Plugin URI: https://wpclever.net/
  * Description: WPC Variations Radio Buttons will replace dropdown select with radio buttons for the buyer easier in selecting the variations.
- * Version: 2.6.1
+ * Version: 2.6.2
  * Author: WPClever
  * Author URI: https://wpclever.net
  * Text Domain: wpc-variations-radio-buttons
@@ -11,12 +11,12 @@
  * Requires at least: 4.0
  * Tested up to: 5.8
  * WC requires at least: 3.0
- * WC tested up to: 6.0
+ * WC tested up to: 6.1
  */
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '2.6.1' );
+! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '2.6.2' );
 ! defined( 'WOOVR_URI' ) && define( 'WOOVR_URI', plugin_dir_url( __FILE__ ) );
 ! defined( 'WOOVR_PATH' ) && define( 'WOOVR_PATH', plugin_dir_path( __FILE__ ) );
 ! defined( 'WOOVR_REVIEWS' ) && define( 'WOOVR_REVIEWS', 'https://wordpress.org/support/plugin/wpc-variations-radio-buttons/reviews/?filter=5' );
@@ -63,13 +63,8 @@ if ( ! function_exists( 'woovr_init' ) ) {
 					add_action( 'woocommerce_product_data_panels', array( $this, 'woovr_product_data_panels' ) );
 
 					// functions
-					if ( get_option( '_woovr_active', 'yes' ) !== 'yes_wpc' ) {
-						add_filter( 'woocommerce_post_class', array( $this, 'woovr_post_class' ), 99, 2 );
-						add_action( 'woocommerce_before_variations_form', array(
-							$this,
-							'woovr_before_variations_form'
-						) );
-					}
+					add_filter( 'woocommerce_post_class', array( $this, 'woovr_post_class' ), 99, 2 );
+					add_action( 'woocommerce_before_variations_form', array( $this, 'woovr_before_variations_form' ) );
 
 					// custom variation name & image
 					add_action( 'woocommerce_product_after_variable_attributes', array(
@@ -151,11 +146,10 @@ if ( ! function_exists( 'woovr_init' ) ) {
                                             </th>
                                             <td>
                                                 <select name="_woovr_active">
-                                                    <option value="no" <?php echo( $active === 'no' ? 'selected' : '' ); ?>><?php esc_html_e( 'No', 'wpc-variations-radio-buttons' ); ?></option>
+                                                    <option value="no" <?php echo( $active === 'no' || $active === 'yes_wpc' ? 'selected' : '' ); ?>><?php esc_html_e( 'No', 'wpc-variations-radio-buttons' ); ?></option>
                                                     <option value="yes" <?php echo( $active === 'yes' ? 'selected' : '' ); ?>><?php esc_html_e( 'Yes', 'wpc-variations-radio-buttons' ); ?></option>
-                                                    <option value="yes_wpc" <?php echo( $active === 'yes_wpc' ? 'selected' : '' ); ?>><?php esc_html_e( 'For WPC plugins only', 'wpc-variations-radio-buttons' ); ?></option>
-                                                </select> <span
-                                                        class="description"><?php esc_html_e( 'This is the default status, you can set status for individual product in the its settings.', 'wpc-variations-radio-buttons' ); ?></span>
+                                                </select>
+                                                <span class="description"><?php esc_html_e( 'This is the default status, you can set status for individual product in the its settings.', 'wpc-variations-radio-buttons' ); ?></span>
                                             </td>
                                         </tr>
                                         <tr>

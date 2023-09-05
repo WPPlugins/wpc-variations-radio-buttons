@@ -60,7 +60,7 @@
         find('.woovr-variations-ddslick');
 
     if ($variations_default.length &&
-        !$variations_default.closest('.woobt-wrap').length) {
+        !$variations_default.closest('.wpc_variations_form').length) {
       // radio
       if (parseInt($variations_default.attr('data-click')) < 1) {
         $variations_default.find(
@@ -70,7 +70,7 @@
     }
 
     if ($variations_select.length &&
-        !$variations_select.closest('.woobt-wrap').length) {
+        !$variations_select.closest('.wpc_variations_form').length) {
       // select
       if (parseInt($variations_select.attr('data-click')) < 1) {
         $variations_select.find('.woovr-variation-select').
@@ -80,7 +80,7 @@
     }
 
     if ($variations_select2.length &&
-        !$variations_select2.closest('.woobt-wrap').length) {
+        !$variations_select2.closest('.wpc_variations_form').length) {
       // select2
       if (parseInt($variations_select2.attr('data-click')) < 1) {
         $variations_select2.find('.woovr-variation-select').
@@ -90,7 +90,7 @@
     }
 
     if ($variations_ddslick.length &&
-        !$variations_ddslick.closest('.woobt-wrap').length) {
+        !$variations_ddslick.closest('.wpc_variations_form').length) {
       // ddslick
       if (parseInt($variations_ddslick.attr('data-click')) < 1) {
         var variation_index = $variations_ddslick.find(
@@ -144,6 +144,9 @@ function woovr_init() {
         containerCssClass: 'wpc-select2-container',
         dropdownCssClass: 'wpc-select2-dropdown',
       });
+      _select.trigger('change');
+    } else if (_variations.hasClass('woovr-variations-select')) {
+      _select.trigger('change');
     } else if (_variations.hasClass('woovr-variations-default')) {
       _variations.find('input[type="radio"]').each(function() {
         if (jQuery(this).is(':checked')) {
@@ -177,7 +180,7 @@ function woovr_select2_state(state) {
 
 function woovr_do_select(selected, variations, variations_form, click) {
   if (click > 0) {
-    // compatible with woobt
+    // compatible with woobt/woosb/woosg/woofs
     if (!variations.closest('.wpc_variations_form').length) {
       if (selected.attr('data-attrs') !== '') {
         var attrs = jQuery.parseJSON(selected.attr('data-attrs'));
@@ -218,6 +221,10 @@ function woovr_do_select(selected, variations, variations_form, click) {
       variations_form.find('select:not(.woovr-variation-select)').
           trigger('change');
     }
+
+    jQuery(document).
+        trigger('woovr_selected_on_click',
+            [selected, variations, variations_form]);
   }
 
   jQuery(document).

@@ -3,13 +3,13 @@
  * Plugin Name: WPC Variations Radio Buttons for WooCommerce
  * Plugin URI: https://wpclever.net/
  * Description: WPC Variations Radio Buttons will replace dropdown select with radio buttons for the buyer easier in selecting the variations.
- * Version: 3.3.1
+ * Version: 3.3.2
  * Author: WPClever
  * Author URI: https://wpclever.net
  * Text Domain: wpc-variations-radio-buttons
  * Domain Path: /languages/
  * Requires at least: 4.0
- * Tested up to: 6.1
+ * Tested up to: 6.2
  * WC requires at least: 3.0
  * WC tested up to: 7.5
  */
@@ -18,7 +18,7 @@ use Automattic\WooCommerce\Utilities\FeaturesUtil;
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.3.1' );
+! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.3.2' );
 ! defined( 'WOOVR_FILE' ) && define( 'WOOVR_FILE', __FILE__ );
 ! defined( 'WOOVR_URI' ) && define( 'WOOVR_URI', plugin_dir_url( __FILE__ ) );
 ! defined( 'WOOVR_DIR' ) && define( 'WOOVR_DIR', plugin_dir_path( __FILE__ ) );
@@ -210,7 +210,9 @@ if ( ! function_exists( 'woovr_init' ) ) {
 													<option value="ddslick" <?php selected( $selector, 'ddslick' ); ?>><?php esc_html_e( 'ddSlick', 'wpc-variations-radio-buttons' ); ?></option>
 													<option value="select2" <?php selected( $selector, 'select2' ); ?>><?php esc_html_e( 'Select2', 'wpc-variations-radio-buttons' ); ?></option>
 													<option value="select" <?php selected( $selector, 'select' ); ?>><?php esc_html_e( 'HTML select tag', 'wpc-variations-radio-buttons' ); ?></option>
-													<option value="grid" <?php selected( $selector, 'grid' ); ?>><?php esc_html_e( 'Grid', 'wpc-variations-radio-buttons' ); ?></option>
+													<option value="grid-2" <?php selected( $selector, 'grid-2' ); ?>><?php esc_html_e( 'Grid - 2 columns', 'wpc-variations-radio-buttons' ); ?></option>
+													<option value="grid-3" <?php selected( $selector, 'grid-3' ); ?> <?php selected( $selector, 'grid' ); ?>><?php esc_html_e( 'Grid - 3 columns', 'wpc-variations-radio-buttons' ); ?></option>
+													<option value="grid-4" <?php selected( $selector, 'grid-4' ); ?>><?php esc_html_e( 'Grid - 4 columns', 'wpc-variations-radio-buttons' ); ?></option>
 												</select> <span class="description">
                                                     Read more about ddSlick, Select2 and HTML select tag <a href="https://wpclever.net/downloads/variations-radio-buttons" target="_blank">here</a>.
                                                 </span>
@@ -698,7 +700,7 @@ if ( ! function_exists( 'woovr_init' ) ) {
 
 							do_action( 'woovr_variations_before', $product );
 
-							if ( $selector === 'default' || $selector === 'grid' ) {
+							if ( $selector === 'default' || $selector === 'grid' || $selector === 'grid-2' || $selector === 'grid-3' || $selector === 'grid-4' ) {
 								// show choose an option
 								if ( $show_clear === 'yes' ) {
 									$data_attrs = apply_filters( 'woovr_data_attributes_option_none', [
@@ -782,6 +784,8 @@ if ( ! function_exists( 'woovr_init' ) ) {
 										$child_image_src = esc_url( apply_filters( 'woovr_variation_image_src', wc_placeholder_img_src(), $child_product ) );
 									}
 
+									$child_images = array_filter( explode( ',', get_post_meta( $child_id, 'wpcvi_images', true ) ) );
+
 									$data_attrs = apply_filters( 'woovr_data_attributes', [
 										'id'            => $child_id,
 										'pid'           => $product_id,
@@ -794,7 +798,8 @@ if ( ! function_exists( 'woovr_init' ) ) {
 										'imagesrc'      => $child_image_src,
 										'availability'  => htmlentities( wc_get_stock_html( $child_product ) ),
 										'weight'        => htmlentities( wc_format_weight( $child_product->get_weight() ) ),
-										'dimensions'    => htmlentities( wc_format_dimensions( $child_product->get_dimensions( false ) ) )
+										'dimensions'    => htmlentities( wc_format_dimensions( $child_product->get_dimensions( false ) ) ),
+										'images'        => ! empty( $child_images ) ? 'yes' : 'no'
 									], $child_product );
 
 									$child_class = 'woovr-variation woovr-variation-radio';

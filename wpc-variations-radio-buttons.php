@@ -3,7 +3,7 @@
  * Plugin Name: WPC Variations Radio Buttons for WooCommerce
  * Plugin URI: https://wpclever.net/
  * Description: WPC Variations Radio Buttons will replace dropdown select with radio buttons for the buyer easier in selecting the variations.
- * Version: 2.6.0
+ * Version: 2.6.1
  * Author: WPClever
  * Author URI: https://wpclever.net
  * Text Domain: wpc-variations-radio-buttons
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '2.6.0' );
+! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '2.6.1' );
 ! defined( 'WOOVR_URI' ) && define( 'WOOVR_URI', plugin_dir_url( __FILE__ ) );
 ! defined( 'WOOVR_PATH' ) && define( 'WOOVR_PATH', plugin_dir_path( __FILE__ ) );
 ! defined( 'WOOVR_REVIEWS' ) && define( 'WOOVR_REVIEWS', 'https://wordpress.org/support/plugin/wpc-variations-radio-buttons/reviews/?filter=5' );
@@ -651,6 +651,7 @@ if ( ! function_exists( 'woovr_init' ) ) {
 							if ( $show_clear === 'yes' ) {
 								$data_attrs = apply_filters( 'woovr_data_attributes_option_none', array(
 									'id'            => 0,
+									'pid'           => $product_id,
 									'sku'           => '',
 									'purchasable'   => 'no',
 									'attrs'         => '',
@@ -721,6 +722,7 @@ if ( ! function_exists( 'woovr_init' ) ) {
 
 								$data_attrs = apply_filters( 'woovr_data_attributes', array(
 									'id'            => $child,
+									'pid'           => $product_id,
 									'sku'           => $child_product->get_sku(),
 									'purchasable'   => self::woovr_is_purchasable( $child_product ) ? 'yes' : 'no',
 									'attrs'         => $child_attrs,
@@ -771,6 +773,7 @@ if ( ! function_exists( 'woovr_init' ) ) {
 							if ( $show_clear === 'yes' ) {
 								$data_attrs = apply_filters( 'woovr_data_attributes_option_none', array(
 									'id'            => 0,
+									'pid'           => $product_id,
 									'sku'           => '',
 									'purchasable'   => 'no',
 									'attrs'         => '',
@@ -836,6 +839,7 @@ if ( ! function_exists( 'woovr_init' ) ) {
 
 								$data_attrs = apply_filters( 'woovr_data_attributes', array(
 									'id'            => $child,
+									'pid'           => $product_id,
 									'sku'           => $child_product->get_sku(),
 									'purchasable'   => self::woovr_is_purchasable( $child_product ) ? 'yes' : 'no',
 									'attrs'         => $child_attrs,

@@ -126,10 +126,15 @@
     margin: 0;
 }
 
-.wpclever_settings_page .wpclever_settings_page_content table tr.heading th, .wpclever_settings_page .wpclever_settings_page_content table tr.heading td, .wpclever_settings_page .wpclever_settings_page_content table tr.submit th {
+.wpclever_settings_page .wpclever_settings_page_content table tr.heading th, .wpclever_settings_page .wpclever_settings_page_content table tr.heading td, .wpclever_settings_page .wpclever_settings_page_content table tr.submit th, .wpclever_settings_page .wpclever_settings_page_content table tr.submit td {
     background-color: #fafafa;
     padding: 15px 20px;
     margin: 0;
+}
+
+.wpclever_settings_page .wpclever_settings_page_content table tr.submit p {
+    margin: 0;
+    padding: 0;
 }
 
 .wpclever_settings_page .wpclever_settings_page_content table tr.heading {

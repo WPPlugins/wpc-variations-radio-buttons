@@ -3,7 +3,7 @@
  * Plugin Name: WPC Variations Radio Buttons for WooCommerce
  * Plugin URI: https://wpclever.net/
  * Description: WPC Variations Radio Buttons will replace dropdown select with radio buttons for the buyer easier in selecting the variations.
- * Version: 3.1.5
+ * Version: 3.1.6
  * Author: WPClever
  * Author URI: https://wpclever.net
  * Text Domain: wpc-variations-radio-buttons
@@ -11,12 +11,12 @@
  * Requires at least: 4.0
  * Tested up to: 6.0
  * WC requires at least: 3.0
- * WC tested up to: 6.6
+ * WC tested up to: 6.7
  */
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.1.5' );
+! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.1.6' );
 ! defined( 'WOOVR_URI' ) && define( 'WOOVR_URI', plugin_dir_url( __FILE__ ) );
 ! defined( 'WOOVR_REVIEWS' ) && define( 'WOOVR_REVIEWS', 'https://wordpress.org/support/plugin/wpc-variations-radio-buttons/reviews/?filter=5' );
 ! defined( 'WOOVR_CHANGELOG' ) && define( 'WOOVR_CHANGELOG', 'https://wordpress.org/plugins/wpc-variations-radio-buttons/#developers' );
@@ -44,6 +44,7 @@ if ( ! function_exists( 'woovr_init' ) ) {
 			class WPClever_Woovr {
 				function __construct() {
 					// settings page
+					add_action( 'admin_init', [ $this, 'register_settings' ] );
 					add_action( 'admin_menu', [ $this, 'admin_menu' ] );
 
 					// settings link
@@ -80,6 +81,22 @@ if ( ! function_exists( 'woovr_init' ) ) {
 					) );
 				}
 
+				function register_settings() {
+					// settings
+					register_setting( 'woovr_settings', '_woovr_active' );
+					register_setting( 'woovr_settings', '_woovr_hide_unpurchasable' );
+					register_setting( 'woovr_settings', '_woovr_selector' );
+					register_setting( 'woovr_settings', '_woovr_variation_name' );
+					register_setting( 'woovr_settings', '_woovr_product_name' );
+					register_setting( 'woovr_settings', '_woovr_show_clear' );
+					register_setting( 'woovr_settings', '_woovr_clear_image' );
+					register_setting( 'woovr_settings', '_woovr_clear_image_id' );
+					register_setting( 'woovr_settings', '_woovr_show_image' );
+					register_setting( 'woovr_settings', '_woovr_show_price' );
+					register_setting( 'woovr_settings', '_woovr_show_description' );
+					register_setting( 'woovr_settings', '_woovr_show_availability' );
+				}
+
 				function admin_menu_content() {
 					$active_tab = isset( $_GET['tab'] ) ? sanitize_key( $_GET['tab'] ) : 'settings';
 					?>
@@ -98,6 +115,11 @@ if ( ! function_exists( 'woovr_init' ) ) {
                                      target="_blank"><?php esc_html_e( 'Discussion', 'wpc-variations-radio-buttons' ); ?></a>
                             </p>
                         </div>
+						<?php if ( isset( $_GET['settings-updated'] ) && $_GET['settings-updated'] ) { ?>
+                            <div class="notice notice-success is-dismissible">
+                                <p><?php esc_html_e( 'Settings updated.', 'wpc-variations-radio-buttons' ); ?></p>
+                            </div>
+						<?php } ?>
                         <div class="wpclever_settings_page_nav">
                             <h2 class="nav-tab-wrapper">
                                 <a href="<?php echo admin_url( 'admin.php?page=wpclever-woovr&tab=settings' ); ?>"
@@ -130,7 +152,6 @@ if ( ! function_exists( 'woovr_init' ) ) {
 								$clear_image_id     = get_option( '_woovr_clear_image_id', '' );
 								?>
                                 <form method="post" action="options.php">
-									<?php wp_nonce_field( 'update-options' ); ?>
                                     <table class="form-table">
                                         <tr>
                                             <th>
@@ -276,11 +297,8 @@ if ( ! function_exists( 'woovr_init' ) ) {
                                         </tr>
                                         <tr class="submit">
                                             <th colspan="2">
-                                                <input type="submit" name="submit" class="button button-primary"
-                                                       value="<?php esc_html_e( 'Update Options', 'wpc-variations-radio-buttons' ); ?>"/>
-                                                <input type="hidden" name="action" value="update"/>
-                                                <input type="hidden" name="page_options"
-                                                       value="_woovr_active,_woovr_hide_unpurchasable,_woovr_selector,_woovr_variation_name,_woovr_product_name,_woovr_show_clear,_woovr_clear_image,_woovr_clear_image_id,_woovr_show_image,_woovr_show_price,_woovr_show_description,_woovr_show_availability"/>
+												<?php settings_fields( 'woovr_settings' ); ?>
+												<?php submit_button(); ?>
                                             </th>
                                         </tr>
                                     </table>

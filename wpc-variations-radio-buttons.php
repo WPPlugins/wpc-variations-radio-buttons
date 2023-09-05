@@ -3,7 +3,7 @@
  * Plugin Name: WPC Variations Radio Buttons for WooCommerce
  * Plugin URI: https://wpclever.net/
  * Description: WPC Variations Radio Buttons will replace dropdown select with radio buttons for the buyer easier in selecting the variations.
- * Version: 3.2.3
+ * Version: 3.2.4
  * Author: WPClever
  * Author URI: https://wpclever.net
  * Text Domain: wpc-variations-radio-buttons
@@ -11,12 +11,12 @@
  * Requires at least: 4.0
  * Tested up to: 6.1
  * WC requires at least: 3.0
- * WC tested up to: 7.2
+ * WC tested up to: 7.3
  */
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.2.3' );
+! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.2.4' );
 ! defined( 'WOOVR_FILE' ) && define( 'WOOVR_FILE', __FILE__ );
 ! defined( 'WOOVR_URI' ) && define( 'WOOVR_URI', plugin_dir_url( __FILE__ ) );
 ! defined( 'WOOVR_DIR' ) && define( 'WOOVR_DIR', plugin_dir_path( __FILE__ ) );
@@ -94,7 +94,7 @@ if ( ! function_exists( 'woovr_init' ) ) {
 					// HPOS compatibility
 					add_action( 'before_woocommerce_init', function () {
 						if ( class_exists( '\Automattic\WooCommerce\Utilities\FeaturesUtil' ) ) {
-							\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', WOOVR_FILE, true );
+							\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', WOOVR_FILE );
 						}
 					} );
 				}
@@ -720,7 +720,7 @@ if ( ! function_exists( 'woovr_init' ) ) {
 							$child_attrs   = $child_product->get_attributes();
 
 							foreach ( $child_attrs as $k => $a ) {
-								if ( empty( $a ) ) {
+								if ( $a === '' ) {
 									if ( $product_attrs[ $k ]->get_id() ) {
 										foreach ( $product_attrs[ $k ]->get_terms() as $term ) {
 											$attrs[ 'attribute_' . $k ][] = $term->slug;

@@ -33,6 +33,7 @@
 }
 
 .woovr-variations .woovr-variation > div {
+    max-width: 100%;
     padding: 5px
 }
 
@@ -109,6 +110,10 @@
     font-weight: 600;
     line-height: inherit !important;
     color: #6d6d6d;
+}
+
+.woovr-variation-selector .dd-selected-text, .woovr-variation-selector .dd-option-text, .woovr-variation-selector .dd-selected-description-truncated {
+    white-space: normal;
 }
 
 .woovr-variation-selector .dd-desc .woovr-variation-price, .woovr-variation-selector .dd-desc .woovr-variation-availability {

@@ -3,7 +3,7 @@
  * Plugin Name: WPC Variations Radio Buttons for WooCommerce
  * Plugin URI: https://wpclever.net/
  * Description: WPC Variations Radio Buttons will replace dropdown select with radio buttons for the buyer easier in selecting the variations.
- * Version: 3.1.7
+ * Version: 3.1.8
  * Author: WPClever
  * Author URI: https://wpclever.net
  * Text Domain: wpc-variations-radio-buttons
@@ -11,12 +11,12 @@
  * Requires at least: 4.0
  * Tested up to: 6.0
  * WC requires at least: 3.0
- * WC tested up to: 6.7
+ * WC tested up to: 6.9
  */
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.1.7' );
+! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.1.8' );
 ! defined( 'WOOVR_URI' ) && define( 'WOOVR_URI', plugin_dir_url( __FILE__ ) );
 ! defined( 'WOOVR_REVIEWS' ) && define( 'WOOVR_REVIEWS', 'https://wordpress.org/support/plugin/wpc-variations-radio-buttons/reviews/?filter=5' );
 ! defined( 'WOOVR_CHANGELOG' ) && define( 'WOOVR_CHANGELOG', 'https://wordpress.org/plugins/wpc-variations-radio-buttons/#developers' );
@@ -42,6 +42,16 @@ if ( ! function_exists( 'woovr_init' ) ) {
 
 		if ( ! class_exists( 'WPClever_Woovr' ) && class_exists( 'WC_Product' ) ) {
 			class WPClever_Woovr {
+				protected static $instance = null;
+
+				public static function instance() {
+					if ( is_null( self::$instance ) ) {
+						self::$instance = new self();
+					}
+
+					return self::$instance;
+				}
+
 				function __construct() {
 					// settings page
 					add_action( 'admin_init', [ $this, 'register_settings' ] );
@@ -984,7 +994,7 @@ if ( ! function_exists( 'woovr_init' ) ) {
 				}
 			}
 
-			new WPClever_Woovr();
+			return WPClever_Woovr::instance();
 		}
 	}
 }

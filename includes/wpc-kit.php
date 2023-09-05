@@ -252,7 +252,7 @@ if ( ! class_exists( 'WPCleverKit' ) ) {
 													<?php
 												}
 											} else { ?>
-												<a href="<?php echo esc_url( $this->install_plugin_link( $_plugin ) ); ?>" class="install-now button wpckit-install-now">
+												<a href="<?php echo esc_url( $this->install_plugin_link( $_plugin ) ); ?>" class="button install-now">
 													<?php esc_html_e( 'Install Now', 'wpc-kit' ); ?>
 												</a>
 											<?php } ?>

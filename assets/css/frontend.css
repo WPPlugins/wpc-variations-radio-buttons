@@ -185,6 +185,80 @@
     border-top-right-radius: 4px;
 }
 
+/* Grid */
+
+.woovr-variations-grid {
+    display: flex;
+    flex-wrap: wrap;
+    margin-left: -10px;
+    margin-right: -10px;
+}
+
+.woovr-variations.woovr-variations-grid .woovr-variation {
+    width: calc(100% / 3 - 20px);
+    margin: 10px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #dddddd;
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+.woovr-variations.woovr-variations-grid .woovr-variation > div {
+    padding: 0;
+}
+
+.woovr-variations.woovr-variations-grid .woovr-variation .woovr-variation-selector {
+    display: none;
+}
+
+.woovr-variations.woovr-variations-grid .woovr-variation.woovr-variation-active {
+    border-color: green;
+}
+
+.woovr-variations.woovr-variations-grid .woovr-variation:before {
+    content: "✓";
+    color: #ffffff;
+    display: block;
+    width: 24px;
+    height: 24px;
+    line-height: 24px;
+    background-color: #eeeeee;
+    text-align: center;
+    font-size: 16px;
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 9;
+    border-radius: 50%;
+    border-width: 2px;
+    border-style: solid;
+    border-color: #ffffff;
+    border-image: initial;
+}
+
+.woovr-variations.woovr-variations-grid .woovr-variation.woovr-variation-active:before {
+    color: #ffffff;
+    background-color: green;
+}
+
+.woovr-variations.woovr-variations-grid .woovr-variation .woovr-variation-image {
+    width: 100%;
+    flex: 0 0 auto;
+    margin-bottom: 10px;
+}
+
+.woovr-variations.woovr-variations-grid .woovr-variation .woovr-variation-image img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+}
+
 /* RTL */
 
 body.rtl .woovr-variation-selector .dd-option-image, body.rtl .woovr-variation-selector .dd-selected-image {

@@ -39,7 +39,7 @@ if ( ! class_exists( 'WPCleverMenu' ) ) {
 						<a href="#" class="wpclever_plugins_order_a" data-o="u">last updated</a></span>
 					</h2>
 					<?php
-					if ( false === ( $plugins_arr = get_transient( 'wpclever_plugins' ) ) ) {
+					if ( ( false === ( $plugins_arr = get_transient( 'wpclever_plugins' ) ) ) || ( isset( $_GET['act'] ) && ( $_GET['act'] === 'update' ) ) ) {
 						$args    = (object) [
 							'author'   => 'wpclever',
 							'per_page' => '120',
@@ -94,7 +94,7 @@ if ( ! class_exists( 'WPCleverMenu' ) ) {
 								continue;
 							}
 
-							echo '<div class="item" data-p="' . esc_attr( isset( $pl['active_installs'] ) ? $pl['active_installs'] : 0 ) . '" data-u="' . esc_attr( isset( $pl['last_updated'] ) ? $pl['last_updated'] : 0 ) . '" data-d="' . esc_attr( isset( $pl['downloaded'] ) ? $pl['downloaded'] : 0 ) . '"><a href="' . esc_url( 'https://wordpress.org/plugins/' . $pl['slug'] . '/' ) . '" target="_blank"><span class="num">' . esc_html( $i ) . '</span><span class="title">' . esc_html( $pl['name'] ) . '</span><br/><span class="info">' . esc_html( 'Version ' . $pl['version'] ) . ( isset( $pl['last_updated'] ) ? ' - Last updated: ' . date( 'm/d/Y', $pl['last_updated'] ) : '' ) . '</span></a></div>';
+							echo '<div class="item" data-p="' . esc_attr( isset( $pl['active_installs'] ) ? $pl['active_installs'] : 0 ) . '" data-u="' . esc_attr( isset( $pl['last_updated'] ) ? $pl['last_updated'] : 0 ) . '" data-d="' . esc_attr( isset( $pl['downloaded'] ) ? $pl['downloaded'] : 0 ) . '"><a href="' . esc_url( 'https://wordpress.org/plugins/' . $pl['slug'] . '/' ) . '" target="_blank"><span class="num">' . esc_html( $i ) . '</span><span class="title">' . esc_html( $pl['name'] ) . '</span><br/><span class="info">' . esc_html( 'Version ' . $pl['version'] ) . ( isset( $pl['last_updated'] ) ? ' - Last updated: ' . date( 'M j, Y', $pl['last_updated'] ) : '' ) . '</span></a></div>';
 							$i ++;
 						}
 

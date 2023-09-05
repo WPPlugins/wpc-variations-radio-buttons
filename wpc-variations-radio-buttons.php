@@ -3,7 +3,7 @@
  * Plugin Name: WPC Variations Radio Buttons for WooCommerce
  * Plugin URI: https://wpclever.net/
  * Description: WPC Variations Radio Buttons will replace dropdown select with radio buttons for the buyer easier in selecting the variations.
- * Version: 3.4.2
+ * Version: 3.4.3
  * Author: WPClever
  * Author URI: https://wpclever.net
  * Text Domain: wpc-variations-radio-buttons
@@ -11,14 +11,14 @@
  * Requires at least: 4.0
  * Tested up to: 6.2
  * WC requires at least: 3.0
- * WC tested up to: 7.7
+ * WC tested up to: 7.8
  */
 
 use Automattic\WooCommerce\Utilities\FeaturesUtil;
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.4.2' );
+! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.4.3' );
 ! defined( 'WOOVR_FILE' ) && define( 'WOOVR_FILE', __FILE__ );
 ! defined( 'WOOVR_URI' ) && define( 'WOOVR_URI', plugin_dir_url( __FILE__ ) );
 ! defined( 'WOOVR_DIR' ) && define( 'WOOVR_DIR', plugin_dir_path( __FILE__ ) );
@@ -265,7 +265,7 @@ if ( ! function_exists( 'woovr_init' ) ) {
 																echo '<span class="woovr_image_preview">' . wc_placeholder_img() . '</span>';
 															} ?>
 														</span>
-														<a href="#" class="woovr_image_add button"><?php esc_attr_e( 'Upload image', 'wpc-variations-radio-buttons' ); ?></a>
+														<a href="#" class="woovr_image_add button"><?php esc_attr_e( 'Choose Image', 'wpc-variations-radio-buttons' ); ?></a>
 													</span>
 												</div>
 											</td>
@@ -340,8 +340,15 @@ if ( ! function_exists( 'woovr_init' ) ) {
 										</tr>
 										<tr>
 											<td colspan="2">
-												If you want to insert the message to some places on Variations Radio Buttons, please try another free plugin from us
-												<a href="https://wordpress.org/plugins/wpc-smart-messages/" target="_blank">WPC Smart Messages for WooCommerce</a>.
+												To display custom engaging real-time messages on any wished positions, please install
+												<a href="https://wordpress.org/plugins/wpc-smart-messages/" target="_blank">WPC Smart Messages for WooCommerce</a> plugin. It's free!
+											</td>
+										</tr>
+										<tr>
+											<td colspan="2">
+												Wanna save your precious time working on variations? Try our brand-new free plugin
+												<a href="https://wordpress.org/plugins/wpc-variation-bulk-editor/" target="_blank">WPC Variation Bulk Editor</a> and
+												<a href="https://wordpress.org/plugins/wpc-variation-duplicator/" target="_blank">WPC Variation Duplicator</a>.
 											</td>
 										</tr>
 										<tr class="submit">
@@ -506,7 +513,7 @@ if ( ! function_exists( 'woovr_init' ) ) {
 						echo '<span class="woovr_image_preview">' . wc_placeholder_img() . '</span>';
 					}
 
-					echo '<a href="#" class="woovr_image_add button">' . esc_html__( 'Choose Image', 'wpc-variations-radio-buttons' ) . '</a>';
+					echo '<a href="#" class="woovr_image_add button" rel="' . esc_attr( $variation_id ) . '">' . esc_html__( 'Choose Image', 'wpc-variations-radio-buttons' ) . '</a>';
 					echo '</span>';
 					echo '</p>';
 

@@ -126,6 +126,12 @@
     margin: 0;
 }
 
+.wpclever_settings_page .wpclever_settings_page_content a[target="_blank"]:after {
+    content: '\f504';
+    font: 400 12px/1 dashicons;
+    margin-left: 5px;
+}
+
 .wpclever_settings_page .wpclever_settings_page_content > form {
     margin: 0;
 }

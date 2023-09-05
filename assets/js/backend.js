@@ -4,6 +4,7 @@
   let woovr_media = {
     frame: null,
     button: null,
+    upload_id: null,
   };
 
   $(function() {
@@ -45,7 +46,7 @@
   });
 
   function woovr_custom_clear_image() {
-    if ($('.woovr_clear_image').val() == 'custom') {
+    if ($('.woovr_clear_image').val() === 'custom') {
       $('.woovr_clear_image_custom').show();
     } else {
       $('.woovr_clear_image_custom').hide();
@@ -57,11 +58,24 @@
       e.preventDefault();
 
       var $button = $(this);
+      var upload_id = parseInt($button.attr('rel'));
+
       woovr_media.button = $button;
 
+      if (upload_id) {
+        woovr_media.upload_id = upload_id;
+      } else if (typeof woocommerce_admin_meta_boxes_variations !==
+          'undefined') {
+        woovr_media.upload_id = woocommerce_admin_meta_boxes_variations.post_id;
+      }
+
       if (woovr_media.frame) {
+        woovr_media.frame.uploader.uploader.param('post_id',
+            woovr_media.upload_id);
         woovr_media.frame.open();
         return;
+      } else {
+        wp.media.model.settings.post.id = woovr_media.upload_id;
       }
 
       woovr_media.frame = wp.media.frames.woovr_media = wp.media({
@@ -102,6 +116,10 @@
             $image_id.val(attachment.id).trigger('change');
           }
         });
+
+        if (typeof woocommerce_admin_meta_boxes_variations !== 'undefined') {
+          wp.media.model.settings.post.id = woocommerce_admin_meta_boxes_variations.post_id;
+        }
       });
 
       woovr_media.frame.open();

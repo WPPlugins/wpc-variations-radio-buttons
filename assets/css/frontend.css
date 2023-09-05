@@ -1,6 +1,6 @@
 /* Hide default variations */
 .woovr-active form.variations_form .variations, .woovr-variations + .variations {
-    display: none;
+    display: none !important;
 }
 
 .woovr-active.woovr-show-price form.variations_form .single_variation .woocommerce-variation-price {

@@ -154,11 +154,11 @@ if ( ! class_exists( 'WPCleverKit' ) ) {
 		function admin_menu() {
 			add_submenu_page( 'wpclever', esc_html__( 'WPC Essential Kit', 'wpc-kit' ), esc_html__( 'Essential Kit', 'wpc-kit' ), 'manage_options', 'wpclever-kit', [
 				$this,
-				'essential_kit_content'
-			] );
+				'admin_menu_content'
+			], 2 );
 		}
 
-		function essential_kit_content() {
+		function admin_menu_content() {
 			add_thickbox();
 			?>
 			<div class="wpclever_page wpclever_essential_kit_page wrap">

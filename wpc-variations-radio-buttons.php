@@ -3,7 +3,7 @@
  * Plugin Name: WPC Variations Radio Buttons for WooCommerce
  * Plugin URI: https://wpclever.net/
  * Description: WPC Variations Radio Buttons will replace dropdown select with radio buttons for the buyer easier in selecting the variations.
- * Version: 3.4.0
+ * Version: 3.4.1
  * Author: WPClever
  * Author URI: https://wpclever.net
  * Text Domain: wpc-variations-radio-buttons
@@ -18,7 +18,7 @@ use Automattic\WooCommerce\Utilities\FeaturesUtil;
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.4.0' );
+! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.4.1' );
 ! defined( 'WOOVR_FILE' ) && define( 'WOOVR_FILE', __FILE__ );
 ! defined( 'WOOVR_URI' ) && define( 'WOOVR_URI', plugin_dir_url( __FILE__ ) );
 ! defined( 'WOOVR_DIR' ) && define( 'WOOVR_DIR', plugin_dir_path( __FILE__ ) );
@@ -94,6 +94,9 @@ if ( ! function_exists( 'woovr_init' ) ) {
 
 					// WPC Smart Messages
 					add_filter( 'wpcsm_locations', [ $this, 'wpcsm_locations' ] );
+
+					// WPC Variation Duplicator
+					add_action( 'wpcvd_duplicated', [ $this, 'duplicate_variation' ], 99, 2 );
 
 					// HPOS compatibility
 					add_action( 'before_woocommerce_init', function () {
@@ -1035,6 +1038,20 @@ if ( ! function_exists( 'woovr_init' ) ) {
 					];
 
 					return $locations;
+				}
+
+				function duplicate_variation( $old_variation_id, $new_variation_id ) {
+					if ( $name = get_post_meta( $old_variation_id, 'woovr_name', true ) ) {
+						update_post_meta( $new_variation_id, 'woovr_name', $name );
+					}
+
+					if ( $image = get_post_meta( $old_variation_id, 'woovr_image', true ) ) {
+						update_post_meta( $new_variation_id, 'woovr_image', $image );
+					}
+
+					if ( $image_id = get_post_meta( $old_variation_id, 'woovr_image_id', true ) ) {
+						update_post_meta( $new_variation_id, 'woovr_image_id', $image_id );
+					}
 				}
 			}
 

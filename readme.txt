@@ -4,7 +4,7 @@ Donate link: https://wpclever.net
 Tags: woocommerce, woo, wpc, radio, buttons, variations
 Requires at least: 4.0
 Tested up to: 6.2
-Stable tag: 3.4.0
+Stable tag: 3.4.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -37,6 +37,7 @@ Please try other plugins from us:
 - [WPC Show Single Variations](https://wordpress.org/plugins/wpc-show-single-variations/ "WPC Show Single Variations")
 - [WPC Linked Variation](https://wordpress.org/plugins/wpc-linked-variation/ "WPC Linked Variation")
 - [WPC Additional Variation Images](https://wordpress.org/plugins/wpc-additional-variation-images/ "WPC Additional Variation Images")
+- [WPC Variation Duplicator](https://wordpress.org/plugins/wpc-variation-duplicator/ "WPC Variation Duplicator")
 
 = Translators =
 
@@ -56,6 +57,9 @@ If you love our plugins, please give us a full five-star rating so that we know 
 4. Go to WPClever > Variations Radio Buttons to change settings
 
 == Changelog ==
+
+= 3.4.1 =
+* Updated: Compatible with WPC Variation Duplicator
 
 = 3.4.0 =
 * Updated: Optimized the code

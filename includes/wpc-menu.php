@@ -14,14 +14,14 @@ if ( ! class_exists( 'WPCleverMenu' ) ) {
 				'WPClever',
 				'manage_options',
 				'wpclever',
-				[ $this, 'welcome_content' ],
+				[ $this, 'admin_menu_content' ],
 				WPC_URI . 'assets/images/wpc-icon.svg',
 				26
 			);
 			add_submenu_page( 'wpclever', 'WPC About', 'About', 'manage_options', 'wpclever' );
 		}
 
-		function welcome_content() {
+		function admin_menu_content() {
 			?>
 			<div class="wpclever_page wpclever_welcome_page wrap">
 				<h1>WPClever | Make clever moves</h1>

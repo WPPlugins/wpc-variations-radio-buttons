@@ -3,7 +3,7 @@
  * Plugin Name: WPC Variations Radio Buttons for WooCommerce
  * Plugin URI: https://wpclever.net/
  * Description: WPC Variations Radio Buttons will replace dropdown select with radio buttons for the buyer easier in selecting the variations.
- * Version: 3.0.2
+ * Version: 3.0.3
  * Author: WPClever
  * Author URI: https://wpclever.net
  * Text Domain: wpc-variations-radio-buttons
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.0.2' );
+! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.0.3' );
 ! defined( 'WOOVR_URI' ) && define( 'WOOVR_URI', plugin_dir_url( __FILE__ ) );
 ! defined( 'WOOVR_PATH' ) && define( 'WOOVR_PATH', plugin_dir_path( __FILE__ ) );
 ! defined( 'WOOVR_REVIEWS' ) && define( 'WOOVR_REVIEWS', 'https://wordpress.org/support/plugin/wpc-variations-radio-buttons/reviews/?filter=5' );
@@ -709,7 +709,9 @@ if ( ! function_exists( 'woovr_init' ) ) {
 										'price'         => 0,
 										'regular-price' => 0,
 										'pricehtml'     => '',
-										'availability'  => ''
+										'availability'  => '',
+										'weight'        => '',
+										'dimensions'    => ''
 									) );
 
 									$df_checked = empty( $df_attrs ) ? 'checked' : '';
@@ -783,7 +785,9 @@ if ( ! function_exists( 'woovr_init' ) ) {
 										'regular-price' => wc_get_price_to_display( $child_product, array( 'price' => $child_product->get_regular_price() ) ),
 										'pricehtml'     => htmlentities( $child_product->get_price_html() ),
 										'imagesrc'      => $child_image_src,
-										'availability'  => htmlentities( wc_get_stock_html( $child_product ) )
+										'availability'  => htmlentities( wc_get_stock_html( $child_product ) ),
+										'weight'        => htmlentities( wc_format_weight( $child_product->get_weight() ) ),
+										'dimensions'    => htmlentities( wc_format_dimensions( $child_product->get_dimensions( false ) ) )
 									), $child_product );
 
 									$child_class = 'woovr-variation woovr-variation-radio';

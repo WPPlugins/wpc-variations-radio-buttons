@@ -3,7 +3,7 @@
  * Plugin Name: WPC Variations Radio Buttons for WooCommerce
  * Plugin URI: https://wpclever.net/
  * Description: WPC Variations Radio Buttons will replace dropdown select with radio buttons for the buyer easier in selecting the variations.
- * Version: 3.0.3
+ * Version: 3.0.4
  * Author: WPClever
  * Author URI: https://wpclever.net
  * Text Domain: wpc-variations-radio-buttons
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.0.3' );
+! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.0.4' );
 ! defined( 'WOOVR_URI' ) && define( 'WOOVR_URI', plugin_dir_url( __FILE__ ) );
 ! defined( 'WOOVR_PATH' ) && define( 'WOOVR_PATH', plugin_dir_path( __FILE__ ) );
 ! defined( 'WOOVR_REVIEWS' ) && define( 'WOOVR_REVIEWS', 'https://wordpress.org/support/plugin/wpc-variations-radio-buttons/reviews/?filter=5' );
@@ -625,7 +625,7 @@ if ( ! function_exists( 'woovr_init' ) ) {
 						$df_attrs[ $k_a ] = $v;
 					}
 
-					$children = $product->get_children();
+					$children = apply_filters( 'woovr_get_children', $product->get_children(), $product );
 
 					if ( ! empty( $children ) ) {
 						// build children data
@@ -673,6 +673,8 @@ if ( ! function_exists( 'woovr_init' ) ) {
 								);
 							}
 						}
+
+						$children_data = apply_filters( 'woovr_get_children_data', $children_data, $product );
 
 						if ( ! empty( $children_data ) ) {
 							// option none image

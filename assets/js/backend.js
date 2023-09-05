@@ -17,10 +17,9 @@
     }
   });
 
-  $(document).
-      on('change', 'select[name="_woovr_clear_image"]', function() {
-        woovr_clear_image();
-      });
+  $(document).on('change', '.woovr_clear_image', function() {
+    woovr_clear_image();
+  });
 
   // choose background image
   var woovr_file_frame;
@@ -38,11 +37,9 @@
 
         // Create the media frame.
         woovr_file_frame = wp.media.frames.woovr_file_frame = wp.media({
-          title: 'Select a image to upload',
-          button: {
+          title: 'Select a image to upload', button: {
             text: 'Use this image',
-          },
-          multiple: false,	// Set to true to allow multiple files to be selected
+          }, multiple: false,	// Set to true to allow multiple files to be selected
         });
 
         // When an image is selected, run a callback.
@@ -69,7 +66,7 @@
       });
 
   function woovr_clear_image() {
-    if ($('select[name="_woovr_clear_image"]').val() == 'custom') {
+    if ($('.woovr_clear_image').val() == 'custom') {
       $('.woovr_clear_image_custom').show();
     } else {
       $('.woovr_clear_image_custom').hide();

@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the WPC Variations Radio Buttons for WooCommerce plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: WPC Variations Radio Buttons for WooCommerce 3.2.2\n"
+"Project-Id-Version: WPC Variations Radio Buttons for WooCommerce 3.2.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpc-variations-radio-buttons\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2022-11-23T04:19:37+00:00\n"
+"POT-Creation-Date: 2022-12-15T09:00:36+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.5.0\n"
 "X-Domain: wpc-variations-radio-buttons\n"
@@ -34,225 +34,253 @@ msgstr ""
 msgid "https://wpclever.net"
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:110
-#: wpc-variations-radio-buttons.php:120
-#: wpc-variations-radio-buttons.php:534
+#: wpc-variations-radio-buttons.php:122
+#: wpc-variations-radio-buttons.php:132
+#: wpc-variations-radio-buttons.php:558
 msgid "WPC Variations Radio Buttons"
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:110
+#: wpc-variations-radio-buttons.php:122
 msgid "Variations Radio Buttons"
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:123
+#: wpc-variations-radio-buttons.php:135
 msgid "Thank you for using our plugin! If you are satisfied, please reward it a full five-star %s rating."
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:126
+#: wpc-variations-radio-buttons.php:138
 msgid "Reviews"
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:129
+#: wpc-variations-radio-buttons.php:141
 msgid "Changelog"
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:131
+#: wpc-variations-radio-buttons.php:143
 msgid "Discussion"
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:136
+#: wpc-variations-radio-buttons.php:148
 msgid "Settings updated."
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:143
-#: wpc-variations-radio-buttons.php:361
+#: wpc-variations-radio-buttons.php:155
+#: wpc-variations-radio-buttons.php:385
 msgid "Settings"
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:148
-#: wpc-variations-radio-buttons.php:362
+#: wpc-variations-radio-buttons.php:160
+#: wpc-variations-radio-buttons.php:386
 msgid "Premium Version"
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:151
+#: wpc-variations-radio-buttons.php:163
 msgid "Essential Kit"
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:175
-#: wpc-variations-radio-buttons.php:428
+#: wpc-variations-radio-buttons.php:187
+#: wpc-variations-radio-buttons.php:452
 msgid "Active"
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:179
 #: wpc-variations-radio-buttons.php:191
-#: wpc-variations-radio-buttons.php:218
-#: wpc-variations-radio-buttons.php:276
+#: wpc-variations-radio-buttons.php:203
+#: wpc-variations-radio-buttons.php:230
 #: wpc-variations-radio-buttons.php:288
-#: wpc-variations-radio-buttons.php:299
-#: wpc-variations-radio-buttons.php:310
-#: wpc-variations-radio-buttons.php:321
-#: wpc-variations-radio-buttons.php:437
-#: wpc-variations-radio-buttons.php:477
-#: wpc-variations-radio-buttons.php:488
-#: wpc-variations-radio-buttons.php:499
-#: wpc-variations-radio-buttons.php:510
-msgid "No"
-msgstr ""
-
-#: wpc-variations-radio-buttons.php:180
-#: wpc-variations-radio-buttons.php:192
-#: wpc-variations-radio-buttons.php:219
-#: wpc-variations-radio-buttons.php:277
-#: wpc-variations-radio-buttons.php:289
 #: wpc-variations-radio-buttons.php:300
 #: wpc-variations-radio-buttons.php:311
 #: wpc-variations-radio-buttons.php:322
-#: wpc-variations-radio-buttons.php:440
-#: wpc-variations-radio-buttons.php:478
-#: wpc-variations-radio-buttons.php:489
-#: wpc-variations-radio-buttons.php:500
-#: wpc-variations-radio-buttons.php:511
+#: wpc-variations-radio-buttons.php:333
+#: wpc-variations-radio-buttons.php:461
+#: wpc-variations-radio-buttons.php:501
+#: wpc-variations-radio-buttons.php:512
+#: wpc-variations-radio-buttons.php:523
+#: wpc-variations-radio-buttons.php:534
+msgid "No"
+msgstr ""
+
+#: wpc-variations-radio-buttons.php:192
+#: wpc-variations-radio-buttons.php:204
+#: wpc-variations-radio-buttons.php:231
+#: wpc-variations-radio-buttons.php:289
+#: wpc-variations-radio-buttons.php:301
+#: wpc-variations-radio-buttons.php:312
+#: wpc-variations-radio-buttons.php:323
+#: wpc-variations-radio-buttons.php:334
+#: wpc-variations-radio-buttons.php:464
+#: wpc-variations-radio-buttons.php:502
+#: wpc-variations-radio-buttons.php:513
+#: wpc-variations-radio-buttons.php:524
+#: wpc-variations-radio-buttons.php:535
 msgid "Yes"
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:182
+#: wpc-variations-radio-buttons.php:194
 msgid "This is the default status, you can set status for individual product in the its settings."
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:187
+#: wpc-variations-radio-buttons.php:199
 msgid "Hide unpurchasable variation"
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:197
-#: wpc-variations-radio-buttons.php:452
+#: wpc-variations-radio-buttons.php:209
+#: wpc-variations-radio-buttons.php:476
 msgid "Selector interface"
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:200
-#: wpc-variations-radio-buttons.php:455
+#: wpc-variations-radio-buttons.php:212
+#: wpc-variations-radio-buttons.php:479
 msgid "Radio buttons (default)"
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:201
-#: wpc-variations-radio-buttons.php:456
+#: wpc-variations-radio-buttons.php:213
+#: wpc-variations-radio-buttons.php:480
 msgid "ddSlick"
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:202
-#: wpc-variations-radio-buttons.php:457
+#: wpc-variations-radio-buttons.php:214
+#: wpc-variations-radio-buttons.php:481
 msgid "Select2"
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:203
-#: wpc-variations-radio-buttons.php:458
+#: wpc-variations-radio-buttons.php:215
+#: wpc-variations-radio-buttons.php:482
 msgid "HTML select tag"
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:214
+#: wpc-variations-radio-buttons.php:226
 msgid "Show \"Choose an option\""
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:225
+#: wpc-variations-radio-buttons.php:237
 msgid "\"Choose an option\" label"
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:230
-#: wpc-variations-radio-buttons.php:733
+#: wpc-variations-radio-buttons.php:242
+#: wpc-variations-radio-buttons.php:757
 msgid "Choose an option"
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:232
+#: wpc-variations-radio-buttons.php:244
 msgid "Leave blank to use the default text and its equivalent translation in multiple languages."
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:236
+#: wpc-variations-radio-buttons.php:248
 msgid "\"Choose an option\" image"
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:239
+#: wpc-variations-radio-buttons.php:251
 msgid "Placeholder image"
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:240
+#: wpc-variations-radio-buttons.php:252
 msgid "Main product's image"
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:241
-#: wpc-variations-radio-buttons.php:546
+#: wpc-variations-radio-buttons.php:253
+#: wpc-variations-radio-buttons.php:570
 msgid "Custom image"
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:242
+#: wpc-variations-radio-buttons.php:254
 msgid "No image"
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:244
+#: wpc-variations-radio-buttons.php:256
 msgid "If you choose \"Placeholder image\", you can change it in WooCommerce > Settings > Products > Placeholder image."
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:254
+#: wpc-variations-radio-buttons.php:266
 msgid "Upload image"
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:262
-#: wpc-variations-radio-buttons.php:463
+#: wpc-variations-radio-buttons.php:274
+#: wpc-variations-radio-buttons.php:487
 msgid "Variation name"
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:265
-#: wpc-variations-radio-buttons.php:466
+#: wpc-variations-radio-buttons.php:277
+#: wpc-variations-radio-buttons.php:490
 msgid "Formatted without attribute label (e.g Green, M)"
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:266
-#: wpc-variations-radio-buttons.php:467
+#: wpc-variations-radio-buttons.php:278
+#: wpc-variations-radio-buttons.php:491
 msgid "Formatted with attribute label (e.g Color: Green, Size: M)"
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:272
+#: wpc-variations-radio-buttons.php:284
 msgid "Include product name"
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:279
+#: wpc-variations-radio-buttons.php:291
 msgid "Include the product name before variation name."
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:284
-#: wpc-variations-radio-buttons.php:473
+#: wpc-variations-radio-buttons.php:296
+#: wpc-variations-radio-buttons.php:497
 msgid "Show image"
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:295
-#: wpc-variations-radio-buttons.php:484
+#: wpc-variations-radio-buttons.php:307
+#: wpc-variations-radio-buttons.php:508
 msgid "Show price"
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:306
-#: wpc-variations-radio-buttons.php:495
+#: wpc-variations-radio-buttons.php:318
+#: wpc-variations-radio-buttons.php:519
 msgid "Show availability"
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:317
-#: wpc-variations-radio-buttons.php:506
+#: wpc-variations-radio-buttons.php:329
+#: wpc-variations-radio-buttons.php:530
 msgid "Show description"
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:378
+#: wpc-variations-radio-buttons.php:339
+msgid "Suggestion"
+msgstr ""
+
+#: wpc-variations-radio-buttons.php:402
 msgid "Community support"
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:407
+#: wpc-variations-radio-buttons.php:431
 msgid "Radio Buttons"
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:431
+#: wpc-variations-radio-buttons.php:455
 msgid "Default"
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:434
+#: wpc-variations-radio-buttons.php:458
 msgid "settings"
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:540
+#: wpc-variations-radio-buttons.php:564
 msgid "Custom name"
+msgstr ""
+
+#: wpc-variations-radio-buttons.php:1047
+msgid "Before variations wrap"
+msgstr ""
+
+#: wpc-variations-radio-buttons.php:1048
+msgid "After variations wrap"
+msgstr ""
+
+#: wpc-variations-radio-buttons.php:1049
+msgid "Before variations"
+msgstr ""
+
+#: wpc-variations-radio-buttons.php:1050
+msgid "After variations"
+msgstr ""
+
+#: wpc-variations-radio-buttons.php:1051
+msgid "Before variation"
+msgstr ""
+
+#: wpc-variations-radio-buttons.php:1052
+msgid "After variation"
 msgstr ""

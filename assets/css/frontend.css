@@ -136,6 +136,11 @@
 
 /* Select2 */
 
+.wpc-select2-dropdown {
+    border: 1px solid #aaa;
+    border-radius: 4px;
+}
+
 .wpc-select2-dropdown ul li {
     display: flex;
     align-items: center;
@@ -167,6 +172,12 @@
 .wpc-select2-dropdown ul li .info .woovr-variation-description {
     display: block;
     font-size: 14px;
+}
+
+.select2-container--open .wpc-select2-dropdown.select2-dropdown--below {
+    border-top: 1px solid #aaa;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
 }
 
 /* RTL */

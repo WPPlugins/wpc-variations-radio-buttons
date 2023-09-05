@@ -195,7 +195,8 @@ function woovr_do_select(selected, variations, variations_form, click) {
             }
 
             if (!variations_form.find(
-                'select[name="' + attr + '"] option[value="' + attrs[key] +
+                'select[name="' + attr + '"] option[value="' +
+                jQuery.escapeSelector(attrs[key]) +
                 '"]').length) {
               variations_form.find('select[name="' + attr + '"]').
                   append('<option value="' + attrs[key] + '">' + attrs[key] +

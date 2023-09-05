@@ -24,7 +24,7 @@
     display: none;
 }
 
-.active[data-slug="wpc-variations-radio-buttons"] .premium a {
+.wpc-premium, .wpc-premium a, .active[data-slug="wpc-variations-radio-buttons"] .premium a {
     color: #c9356e;
 }
 

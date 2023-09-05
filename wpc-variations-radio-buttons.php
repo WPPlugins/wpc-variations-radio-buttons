@@ -3,7 +3,7 @@
  * Plugin Name: WPC Variations Radio Buttons for WooCommerce
  * Plugin URI: https://wpclever.net/
  * Description: WPC Variations Radio Buttons will replace dropdown select with radio buttons for the buyer easier in selecting the variations.
- * Version: 3.0.4
+ * Version: 3.1.0
  * Author: WPClever
  * Author URI: https://wpclever.net
  * Text Domain: wpc-variations-radio-buttons
@@ -11,12 +11,12 @@
  * Requires at least: 4.0
  * Tested up to: 5.9
  * WC requires at least: 3.0
- * WC tested up to: 6.3
+ * WC tested up to: 6.4
  */
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.0.4' );
+! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.1.0' );
 ! defined( 'WOOVR_URI' ) && define( 'WOOVR_URI', plugin_dir_url( __FILE__ ) );
 ! defined( 'WOOVR_PATH' ) && define( 'WOOVR_PATH', plugin_dir_path( __FILE__ ) );
 ! defined( 'WOOVR_REVIEWS' ) && define( 'WOOVR_REVIEWS', 'https://wordpress.org/support/plugin/wpc-variations-radio-buttons/reviews/?filter=5' );
@@ -46,50 +46,44 @@ if ( ! function_exists( 'woovr_init' ) ) {
 			class WPClever_Woovr {
 				function __construct() {
 					// settings page
-					add_action( 'admin_menu', array( $this, 'woovr_admin_menu' ) );
+					add_action( 'admin_menu', [ $this, 'admin_menu' ] );
 
 					// settings link
-					add_filter( 'plugin_action_links', array( $this, 'woovr_action_links' ), 10, 2 );
-					add_filter( 'plugin_row_meta', array( $this, 'woovr_row_meta' ), 10, 2 );
+					add_filter( 'plugin_action_links', [ $this, 'action_links' ], 10, 2 );
+					add_filter( 'plugin_row_meta', [ $this, 'row_meta' ], 10, 2 );
 
 					// enqueue backend scripts
-					add_action( 'admin_enqueue_scripts', array( $this, 'woovr_admin_enqueue_scripts' ), 99 );
+					add_action( 'admin_enqueue_scripts', [ $this, 'admin_enqueue_scripts' ], 99 );
 
 					// enqueue frontend scripts
-					add_action( 'wp_enqueue_scripts', array( $this, 'woovr_enqueue_scripts' ), 99 );
+					add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_scripts' ], 99 );
 
 					// product data tabs
-					add_filter( 'woocommerce_product_data_tabs', array( $this, 'woovr_product_data_tabs' ), 10, 1 );
-					add_action( 'woocommerce_product_data_panels', array( $this, 'woovr_product_data_panels' ) );
+					add_filter( 'woocommerce_product_data_tabs', [ $this, 'product_data_tabs' ], 10, 1 );
+					add_action( 'woocommerce_product_data_panels', [ $this, 'product_data_panels' ] );
 
 					// functions
-					add_filter( 'woocommerce_post_class', array( $this, 'woovr_post_class' ), 99, 2 );
-					add_action( 'woocommerce_before_variations_form', array( $this, 'woovr_before_variations_form' ) );
+					add_filter( 'woocommerce_post_class', [ $this, 'post_class' ], 99, 2 );
+					add_action( 'woocommerce_before_variations_form', [ $this, 'before_variations_form' ] );
 
 					// custom variation name & image
-					add_action( 'woocommerce_product_after_variable_attributes', array(
+					add_action( 'woocommerce_product_after_variable_attributes', [
 						$this,
-						'woovr_variation_settings_fields'
-					), 10, 3 );
-					add_action( 'woocommerce_save_product_variation', array(
-						$this,
-						'woovr_save_variation_settings'
-					), 10, 2 );
-					add_filter( 'woocommerce_product_variation_get_name', array(
-						$this,
-						'woovr_product_variation_get_name'
-					), 99, 2 );
+						'variation_settings'
+					], 10, 3 );
+					add_action( 'woocommerce_save_product_variation', [ $this, 'save_variation_settings' ], 10, 2 );
+					add_filter( 'woocommerce_product_variation_get_name', [ $this, 'variation_get_name' ], 99, 2 );
 				}
 
-				function woovr_admin_menu() {
+				function admin_menu() {
 					add_submenu_page( 'wpclever', esc_html__( 'WPC Variations Radio Buttons', 'wpc-variations-radio-buttons' ), esc_html__( 'Variations Radio Buttons', 'wpc-variations-radio-buttons' ), 'manage_options', 'wpclever-woovr', array(
 						$this,
-						'woovr_settings_page'
+						'admin_menu_content'
 					) );
 				}
 
-				function woovr_settings_page() {
-					$active_tab = isset( $_GET['tab'] ) ? $_GET['tab'] : 'settings';
+				function admin_menu_content() {
+					$active_tab = isset( $_GET['tab'] ) ? sanitize_key( $_GET['tab'] ) : 'settings';
 					?>
                     <div class="wpclever_settings_page wrap">
                         <h1 class="wpclever_settings_page_title"><?php echo esc_html__( 'WPC Variations Radio Buttons', 'wpc-variations-radio-buttons' ) . ' ' . WOOVR_VERSION; ?></h1>
@@ -109,16 +103,15 @@ if ( ! function_exists( 'woovr_init' ) ) {
                         <div class="wpclever_settings_page_nav">
                             <h2 class="nav-tab-wrapper">
                                 <a href="<?php echo admin_url( 'admin.php?page=wpclever-woovr&tab=settings' ); ?>"
-                                   class="<?php echo $active_tab === 'settings' ? 'nav-tab nav-tab-active' : 'nav-tab'; ?>">
+                                   class="<?php echo esc_attr( $active_tab === 'settings' ? 'nav-tab nav-tab-active' : 'nav-tab' ); ?>">
 									<?php esc_html_e( 'Settings', 'wpc-variations-radio-buttons' ); ?>
                                 </a>
                                 <a href="<?php echo admin_url( 'admin.php?page=wpclever-woovr&tab=premium' ); ?>"
-                                   class="<?php echo $active_tab === 'premium' ? 'nav-tab nav-tab-active' : 'nav-tab'; ?>"
+                                   class="<?php echo esc_attr( $active_tab === 'premium' ? 'nav-tab nav-tab-active' : 'nav-tab' ); ?>"
                                    style="color: #c9356e">
 									<?php esc_html_e( 'Premium Version', 'wpc-variations-radio-buttons' ); ?>
                                 </a>
-                                <a href="<?php echo esc_url( admin_url( 'admin.php?page=wpclever-kit' ) ); ?>"
-                                   class="nav-tab">
+                                <a href="<?php echo admin_url( 'admin.php?page=wpclever-kit' ); ?>" class="nav-tab">
 									<?php esc_html_e( 'Essential Kit', 'wpc-variations-radio-buttons' ); ?>
                                 </a>
                             </h2>
@@ -313,7 +306,7 @@ if ( ! function_exists( 'woovr_init' ) ) {
 					<?php
 				}
 
-				function woovr_action_links( $links, $file ) {
+				function action_links( $links, $file ) {
 					static $plugin;
 
 					if ( ! isset( $plugin ) ) {
@@ -321,15 +314,15 @@ if ( ! function_exists( 'woovr_init' ) ) {
 					}
 
 					if ( $plugin === $file ) {
-						$settings         = '<a href="' . admin_url( 'admin.php?page=wpclever-woovr&tab=settings' ) . '">' . esc_html__( 'Settings', 'wpc-variations-radio-buttons' ) . '</a>';
-						$links['premium'] = '<a href="' . admin_url( 'admin.php?page=wpclever-woovr&tab=premium' ) . '">' . esc_html__( 'Premium Version', 'wpc-variations-radio-buttons' ) . '</a>';
+						$settings             = '<a href="' . admin_url( 'admin.php?page=wpclever-woovr&tab=settings' ) . '">' . esc_html__( 'Settings', 'wpc-variations-radio-buttons' ) . '</a>';
+						$links['wpc-premium'] = '<a href="' . admin_url( 'admin.php?page=wpclever-woovr&tab=premium' ) . '">' . esc_html__( 'Premium Version', 'wpc-variations-radio-buttons' ) . '</a>';
 						array_unshift( $links, $settings );
 					}
 
 					return (array) $links;
 				}
 
-				function woovr_row_meta( $links, $file ) {
+				function row_meta( $links, $file ) {
 					static $plugin;
 
 					if ( ! isset( $plugin ) ) {
@@ -347,12 +340,12 @@ if ( ! function_exists( 'woovr_init' ) ) {
 					return (array) $links;
 				}
 
-				function woovr_admin_enqueue_scripts() {
+				function admin_enqueue_scripts() {
 					wp_enqueue_style( 'woovr-backend', WOOVR_URI . 'assets/css/backend.css', array(), WOOVR_VERSION );
 					wp_enqueue_script( 'woovr-backend', WOOVR_URI . 'assets/js/backend.js', array( 'jquery' ), WOOVR_VERSION, true );
 				}
 
-				function woovr_enqueue_scripts() {
+				function enqueue_scripts() {
 					// ddslick
 					wp_enqueue_script( 'ddslick', WOOVR_URI . 'assets/libs/ddslick/jquery.ddslick.min.js', array( 'jquery' ), WOOVR_VERSION, true );
 
@@ -365,7 +358,7 @@ if ( ! function_exists( 'woovr_init' ) ) {
 					wp_enqueue_script( 'woovr-frontend', WOOVR_URI . 'assets/js/frontend.js', array( 'jquery' ), WOOVR_VERSION, true );
 				}
 
-				function woovr_product_data_tabs( $tabs ) {
+				function product_data_tabs( $tabs ) {
 					$tabs['woovr'] = array(
 						'label'  => esc_html__( 'Radio Buttons', 'wpc-variations-radio-buttons' ),
 						'target' => 'woovr_settings',
@@ -375,24 +368,32 @@ if ( ! function_exists( 'woovr_init' ) ) {
 					return $tabs;
 				}
 
-				function woovr_product_data_panels() {
+				function product_data_panels() {
+					global $post;
+					$post_id           = $post->ID;
+					$active            = get_post_meta( $post_id, '_woovr_active', true ) ?: 'default';
+					$selector          = get_post_meta( $post_id, '_woovr_selector', true ) ?: 'default';
+					$variation_name    = get_post_meta( $post_id, '_woovr_variation_name', true ) ?: 'formatted';
+					$show_image        = get_post_meta( $post_id, '_woovr_show_image', true ) ?: 'yes';
+					$show_price        = get_post_meta( $post_id, '_woovr_show_price', true ) ?: 'yes';
+					$show_description  = get_post_meta( $post_id, '_woovr_show_description', true ) ?: 'yes';
+					$show_availability = get_post_meta( $post_id, '_woovr_show_availability', true ) ?: 'yes';
 					?>
                     <div id='woovr_settings' class='panel woocommerce_options_panel woovr_table'>
                         <div class="woovr_tr">
                             <div class="woovr_td"><?php esc_html_e( 'Active', 'wpc-variations-radio-buttons' ); ?></div>
                             <div class="woovr_td">
                                 <input name="_woovr_active" type="radio"
-                                       value="default"
-                                       checked/> <?php esc_html_e( 'Default', 'wpc-variations-radio-buttons' ); ?>
+                                       value="default" <?php echo( $active === 'default' ? 'checked' : '' ); ?>/> <?php esc_html_e( 'Default', 'wpc-variations-radio-buttons' ); ?>
                                 (<a
                                         href="<?php echo admin_url( 'admin.php?page=wpclever-woovr&tab=settings' ); ?>"
                                         target="_blank"><?php esc_html_e( 'settings', 'wpc-variations-radio-buttons' ); ?></a>)
                                 &nbsp;
                                 <input name="_woovr_active" type="radio"
-                                       value="no"/> <?php esc_html_e( 'No', 'wpc-variations-radio-buttons' ); ?>
+                                       value="no" <?php echo( $active === 'no' ? 'checked' : '' ); ?>/> <?php esc_html_e( 'No', 'wpc-variations-radio-buttons' ); ?>
                                 &nbsp;
                                 <input name="_woovr_active" type="radio"
-                                       value="yes"/> <?php esc_html_e( 'Yes', 'wpc-variations-radio-buttons' ); ?>
+                                       value="yes" <?php echo( $active === 'yes' ? 'checked' : '' ); ?>/> <?php esc_html_e( 'Yes', 'wpc-variations-radio-buttons' ); ?>
                                 <div style="color: #c9356e; margin-top: 10px">
                                     You only can use the <a
                                             href="<?php echo admin_url( 'admin.php?page=wpclever-woovr&tab=settings' ); ?>"
@@ -407,10 +408,10 @@ if ( ! function_exists( 'woovr_init' ) ) {
                             <div class="woovr_td"><?php esc_html_e( 'Selector interface', 'wpc-variations-radio-buttons' ); ?></div>
                             <div class="woovr_td">
                                 <select name="_woovr_selector">
-                                    <option value="default"><?php esc_html_e( 'Radio buttons (default)', 'wpc-variations-radio-buttons' ); ?></option>
-                                    <option value="ddslick"><?php esc_html_e( 'ddSlick', 'wpc-variations-radio-buttons' ); ?></option>
-                                    <option value="select2"><?php esc_html_e( 'Select2', 'wpc-variations-radio-buttons' ); ?></option>
-                                    <option value="select"><?php esc_html_e( 'HTML select tag', 'wpc-variations-radio-buttons' ); ?></option>
+                                    <option value="default" <?php echo( $selector === 'default' ? 'selected' : '' ); ?>><?php esc_html_e( 'Radio buttons (default)', 'wpc-variations-radio-buttons' ); ?></option>
+                                    <option value="ddslick" <?php echo( $selector === 'ddslick' ? 'selected' : '' ); ?>><?php esc_html_e( 'ddSlick', 'wpc-variations-radio-buttons' ); ?></option>
+                                    <option value="select2" <?php echo( $selector === 'select2' ? 'selected' : '' ); ?>><?php esc_html_e( 'Select2', 'wpc-variations-radio-buttons' ); ?></option>
+                                    <option value="select" <?php echo( $selector === 'select' ? 'selected' : '' ); ?>><?php esc_html_e( 'HTML select tag', 'wpc-variations-radio-buttons' ); ?></option>
                                 </select>
                             </div>
                         </div>
@@ -418,8 +419,8 @@ if ( ! function_exists( 'woovr_init' ) ) {
                             <div class="woovr_td"><?php esc_html_e( 'Variation name', 'wpc-variations-radio-buttons' ); ?></div>
                             <div class="woovr_td">
                                 <select name="_woovr_variation_name">
-                                    <option value="formatted"><?php esc_html_e( 'Formatted without attribute label (e.g Green, M)', 'wpc-variations-radio-buttons' ); ?></option>
-                                    <option value="formatted_label"><?php esc_html_e( 'Formatted with attribute label (e.g Color: Green, Size: M)', 'wpc-variations-radio-buttons' ); ?></option>
+                                    <option value="formatted" <?php echo( $variation_name === 'formatted' ? 'selected' : '' ); ?>><?php esc_html_e( 'Formatted without attribute label (e.g Green, M)', 'wpc-variations-radio-buttons' ); ?></option>
+                                    <option value="formatted_label" <?php echo( $variation_name === 'formatted_label' ? 'selected' : '' ); ?>><?php esc_html_e( 'Formatted with attribute label (e.g Color: Green, Size: M)', 'wpc-variations-radio-buttons' ); ?></option>
                                 </select>
                             </div>
                         </div>
@@ -429,8 +430,8 @@ if ( ! function_exists( 'woovr_init' ) ) {
                             </div>
                             <div class="woovr_td">
                                 <select name="_woovr_show_image">
-                                    <option value="no"><?php esc_html_e( 'No', 'wpc-variations-radio-buttons' ); ?></option>
-                                    <option value="yes"><?php esc_html_e( 'Yes', 'wpc-variations-radio-buttons' ); ?></option>
+                                    <option value="no" <?php echo( $show_image === 'no' ? 'selected' : '' ); ?>><?php esc_html_e( 'No', 'wpc-variations-radio-buttons' ); ?></option>
+                                    <option value="yes" <?php echo( $show_image === 'yes' ? 'selected' : '' ); ?>><?php esc_html_e( 'Yes', 'wpc-variations-radio-buttons' ); ?></option>
                                 </select>
                             </div>
                         </div>
@@ -440,8 +441,8 @@ if ( ! function_exists( 'woovr_init' ) ) {
                             </div>
                             <div class="woovr_td">
                                 <select name="_woovr_show_price">
-                                    <option value="no"><?php esc_html_e( 'No', 'wpc-variations-radio-buttons' ); ?></option>
-                                    <option value="yes"><?php esc_html_e( 'Yes', 'wpc-variations-radio-buttons' ); ?></option>
+                                    <option value="no" <?php echo( $show_price === 'no' ? 'selected' : '' ); ?>><?php esc_html_e( 'No', 'wpc-variations-radio-buttons' ); ?></option>
+                                    <option value="yes" <?php echo( $show_price === 'yes' ? 'selected' : '' ); ?>><?php esc_html_e( 'Yes', 'wpc-variations-radio-buttons' ); ?></option>
                                 </select>
                             </div>
                         </div>
@@ -451,8 +452,8 @@ if ( ! function_exists( 'woovr_init' ) ) {
                             </div>
                             <div class="woovr_td">
                                 <select name="_woovr_show_availability">
-                                    <option value="no"><?php esc_html_e( 'No', 'wpc-variations-radio-buttons' ); ?></option>
-                                    <option value="yes"><?php esc_html_e( 'Yes', 'wpc-variations-radio-buttons' ); ?></option>
+                                    <option value="no" <?php echo( $show_availability === 'no' ? 'selected' : '' ); ?>><?php esc_html_e( 'No', 'wpc-variations-radio-buttons' ); ?></option>
+                                    <option value="yes" <?php echo( $show_availability === 'yes' ? 'selected' : '' ); ?>><?php esc_html_e( 'Yes', 'wpc-variations-radio-buttons' ); ?></option>
                                 </select>
                             </div>
                         </div>
@@ -462,8 +463,8 @@ if ( ! function_exists( 'woovr_init' ) ) {
                             </div>
                             <div class="woovr_td">
                                 <select name="_woovr_show_description">
-                                    <option value="no"><?php esc_html_e( 'No', 'wpc-variations-radio-buttons' ); ?></option>
-                                    <option value="yes"><?php esc_html_e( 'Yes', 'wpc-variations-radio-buttons' ); ?></option>
+                                    <option value="no" <?php echo( $show_description === 'no' ? 'selected' : '' ); ?>><?php esc_html_e( 'No', 'wpc-variations-radio-buttons' ); ?></option>
+                                    <option value="yes" <?php echo( $show_description === 'yes' ? 'selected' : '' ); ?>><?php esc_html_e( 'Yes', 'wpc-variations-radio-buttons' ); ?></option>
                                 </select>
                             </div>
                         </div>
@@ -471,7 +472,7 @@ if ( ! function_exists( 'woovr_init' ) ) {
 					<?php
 				}
 
-				function woovr_before_variations_form() {
+				function before_variations_form() {
 					global $product;
 
 					if ( $product && ( $product_id = $product->get_id() ) ) {
@@ -479,12 +480,12 @@ if ( ! function_exists( 'woovr_init' ) ) {
 						$_active = get_post_meta( $product_id, '_woovr_active', true ) ?: 'default';
 
 						if ( $_active === 'yes' || ( $_active === 'default' && $active === 'yes' ) ) {
-							$this->woovr_variations_form( $product );
+							self::variations_form( $product );
 						}
 					}
 				}
 
-				function woovr_variation_settings_fields( $loop, $variation_data, $variation ) {
+				function variation_settings( $loop, $variation_data, $variation ) {
 					echo '<div class="form-row form-row-full woovr-variation-settings">';
 					echo '<label>' . esc_html__( 'WPC Variations Radio Buttons', 'wpc-variations-radio-buttons' ) . '</label>';
 					echo '<div class="woovr-variation-wrap">';
@@ -507,21 +508,21 @@ if ( ! function_exists( 'woovr_init' ) ) {
 					echo '</div></div>';
 				}
 
-				function woovr_save_variation_settings( $post_id ) {
+				function save_variation_settings( $post_id ) {
 					if ( isset( $_POST['woovr_name'][ $post_id ] ) ) {
-						update_post_meta( $post_id, 'woovr_name', esc_html( $_POST['woovr_name'][ $post_id ] ) );
+						update_post_meta( $post_id, 'woovr_name', sanitize_url( $_POST['woovr_name'][ $post_id ] ) );
 					} else {
 						delete_post_meta( $post_id, 'woovr_name' );
 					}
 
 					if ( isset( $_POST['woovr_image'][ $post_id ] ) ) {
-						update_post_meta( $post_id, 'woovr_image', esc_url( $_POST['woovr_image'][ $post_id ] ) );
+						update_post_meta( $post_id, 'woovr_image', sanitize_url( $_POST['woovr_image'][ $post_id ] ) );
 					} else {
 						delete_post_meta( $post_id, 'woovr_image' );
 					}
 				}
 
-				function woovr_product_variation_get_name( $name, $product ) {
+				function variation_get_name( $name, $product ) {
 					if ( ( $custom_name = get_post_meta( $product->get_id(), 'woovr_name', true ) ) && ! empty( $custom_name ) ) {
 						return $custom_name;
 					}
@@ -529,7 +530,7 @@ if ( ! function_exists( 'woovr_init' ) ) {
 					return $name;
 				}
 
-				function woovr_post_class( $classes, $product ) {
+				function post_class( $classes, $product ) {
 					$product_id        = $product->get_id();
 					$active            = get_option( '_woovr_active', 'yes' );
 					$show_price        = get_option( '_woovr_show_price', 'yes' );
@@ -563,7 +564,7 @@ if ( ! function_exists( 'woovr_init' ) ) {
 					return $classes;
 				}
 
-				static function woovr_data_attributes( $attrs ) {
+				static function data_attributes( $attrs ) {
 					$attrs_arr = array();
 
 					foreach ( $attrs as $key => $attr ) {
@@ -573,8 +574,12 @@ if ( ! function_exists( 'woovr_init' ) ) {
 					return implode( ' ', $attrs_arr );
 				}
 
-				static function woovr_is_purchasable( $product ) {
+				static function is_purchasable( $product ) {
 					return $product->is_purchasable() && $product->is_in_stock() && $product->has_enough_stock( 1 );
+				}
+
+				public static function variations_form( $product, $variation = false, $context = '' ) {
+					self::woovr_variations_form( $product, $variation, $context );
 				}
 
 				public static function woovr_variations_form( $product, $variation = false, $context = '' ) {
@@ -638,7 +643,7 @@ if ( ! function_exists( 'woovr_init' ) ) {
 								continue;
 							}
 
-							if ( ( $hide_unpurchasable === 'yes' ) && ! self::woovr_is_purchasable( $child_product ) ) {
+							if ( ( $hide_unpurchasable === 'yes' ) && ! self::is_purchasable( $child_product ) ) {
 								continue;
 							}
 
@@ -718,7 +723,7 @@ if ( ! function_exists( 'woovr_init' ) ) {
 
 									$df_checked = empty( $df_attrs ) ? 'checked' : '';
 
-									echo '<div class="woovr-variation woovr-variation-radio ' . ( empty( $df_attrs ) ? 'woovr-variation-active' : '' ) . '" ' . self::woovr_data_attributes( $data_attrs ) . '>';
+									echo '<div class="woovr-variation woovr-variation-radio ' . ( empty( $df_attrs ) ? 'woovr-variation-active' : '' ) . '" ' . self::data_attributes( $data_attrs ) . '>';
 									echo apply_filters( 'woovr_variation_radio_selector', '<div class="woovr-variation-selector"><input type="radio" name="' . esc_attr( $unique_id ) . '" ' . $df_checked . '/></div>', $product_id, $df_checked );
 
 									if ( ( $show_image === 'yes' ) && ( $clear_image !== 'none' ) ) {
@@ -738,6 +743,8 @@ if ( ! function_exists( 'woovr_init' ) ) {
 									$child_product = $child_data['product'];
 									$child_attrs   = htmlspecialchars( json_encode( $child_data['attrs'] ), ENT_QUOTES, 'UTF-8' );
 									$child_checked = $child_data['attrs'] == $df_attrs ? 'checked' : '';
+									//$variations_json = wp_json_encode( $variation_data['attrs'] );
+									//$variations_attr = function_exists( 'wc_esc_json' ) ? wc_esc_json( $variations_json ) : _wp_specialchars( $variations_json, ENT_QUOTES, 'UTF-8', true );
 
 									// get name
 									if ( ( $custom_name = get_post_meta( $child_id, 'woovr_name', true ) ) && ! empty( $custom_name ) ) {
@@ -781,7 +788,7 @@ if ( ! function_exists( 'woovr_init' ) ) {
 										'id'            => $child_id,
 										'pid'           => $product_id,
 										'sku'           => $child_product->get_sku(),
-										'purchasable'   => self::woovr_is_purchasable( $child_product ) ? 'yes' : 'no',
+										'purchasable'   => self::is_purchasable( $child_product ) ? 'yes' : 'no',
 										'attrs'         => $child_attrs,
 										'price'         => wc_get_price_to_display( $child_product ),
 										'regular-price' => wc_get_price_to_display( $child_product, array( 'price' => $child_product->get_regular_price() ) ),
@@ -798,7 +805,7 @@ if ( ! function_exists( 'woovr_init' ) ) {
 										$child_class .= ' woovr-variation-active';
 									}
 
-									echo '<div class="' . esc_attr( $child_class ) . '" ' . self::woovr_data_attributes( $data_attrs ) . '>';
+									echo '<div class="' . esc_attr( $child_class ) . '" ' . self::data_attributes( $data_attrs ) . '>';
 									echo apply_filters( 'woovr_variation_radio_selector', '<div class="woovr-variation-selector"><input type="radio" name="' . esc_attr( $unique_id ) . '" ' . $child_checked . '/></div>', $product_id, $child_checked );
 
 									if ( $show_image === 'yes' ) {
@@ -849,7 +856,7 @@ if ( ! function_exists( 'woovr_init' ) ) {
 										'description'   => htmlentities( apply_filters( 'woovr_clear_description', '', $product ) ),
 										'availability'  => ''
 									) );
-									echo '<option value="0" ' . self::woovr_data_attributes( $data_attrs ) . '>' . esc_html__( 'Choose an option', 'wpc-variations-radio-buttons' ) . '</option>';
+									echo '<option value="0" ' . self::data_attributes( $data_attrs ) . '>' . esc_html__( 'Choose an option', 'wpc-variations-radio-buttons' ) . '</option>';
 								}
 
 								foreach ( $children_data as $child_data ) {
@@ -857,6 +864,9 @@ if ( ! function_exists( 'woovr_init' ) ) {
 									$child_product  = $child_data['product'];
 									$child_attrs    = htmlspecialchars( json_encode( $child_data['attrs'] ), ENT_QUOTES, 'UTF-8' );
 									$child_selected = $child_data['attrs'] == $df_attrs ? 'selected' : '';
+
+									//$variations_json = wp_json_encode( $variation_data['attrs'] );
+									//$variations_attr = function_exists( 'wc_esc_json' ) ? wc_esc_json( $variations_json ) : _wp_specialchars( $variations_json, ENT_QUOTES, 'UTF-8', true );
 
 									// get name
 									if ( ( $custom_name = get_post_meta( $child_id, 'woovr_name', true ) ) && ! empty( $custom_name ) ) {
@@ -915,7 +925,7 @@ if ( ! function_exists( 'woovr_init' ) ) {
 										'id'            => $child_id,
 										'pid'           => $product_id,
 										'sku'           => $child_product->get_sku(),
-										'purchasable'   => self::woovr_is_purchasable( $child_product ) ? 'yes' : 'no',
+										'purchasable'   => self::is_purchasable( $child_product ) ? 'yes' : 'no',
 										'attrs'         => $child_attrs,
 										'price'         => wc_get_price_to_display( $child_product ),
 										'regular-price' => wc_get_price_to_display( $child_product, array( 'price' => $child_product->get_regular_price() ) ),
@@ -925,7 +935,7 @@ if ( ! function_exists( 'woovr_init' ) ) {
 										'availability'  => htmlentities( wc_get_stock_html( $child_product ) )
 									), $child_product );
 
-									echo '<option value="' . $child_id . '" ' . self::woovr_data_attributes( $data_attrs ) . ' ' . $child_selected . '>' . apply_filters( 'woovr_variation_name', $child_name, $child_product ) . '</option>';
+									echo '<option value="' . $child_id . '" ' . self::data_attributes( $data_attrs ) . ' ' . $child_selected . '>' . apply_filters( 'woovr_variation_name', $child_name, $child_product ) . '</option>';
 								}
 
 								echo '</select></div><!-- /woovr-variation-selector -->';

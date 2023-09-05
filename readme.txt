@@ -4,7 +4,7 @@ Donate link: https://wpclever.net
 Tags: woocommerce, woo, wpc, radio, buttons, variations
 Requires at least: 4.0
 Tested up to: 6.1
-Stable tag: 3.3.0
+Stable tag: 3.3.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -55,6 +55,10 @@ If you love our plugins, please give us a full five-star rating so that we know 
 4. Go to WPClever > Variations Radio Buttons to change settings
 
 == Changelog ==
+
+= 3.3.1 =
+* Fixed: "Option none" label
+* Added: Some filter hooks
 
 = 3.3.0 =
 * Added: Grid layout

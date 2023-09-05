@@ -3,7 +3,7 @@
  * Plugin Name: WPC Variations Radio Buttons for WooCommerce
  * Plugin URI: https://wpclever.net/
  * Description: WPC Variations Radio Buttons will replace dropdown select with radio buttons for the buyer easier in selecting the variations.
- * Version: 3.3.0
+ * Version: 3.3.1
  * Author: WPClever
  * Author URI: https://wpclever.net
  * Text Domain: wpc-variations-radio-buttons
@@ -18,7 +18,7 @@ use Automattic\WooCommerce\Utilities\FeaturesUtil;
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.3.0' );
+! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.3.1' );
 ! defined( 'WOOVR_FILE' ) && define( 'WOOVR_FILE', __FILE__ );
 ! defined( 'WOOVR_URI' ) && define( 'WOOVR_URI', plugin_dir_url( __FILE__ ) );
 ! defined( 'WOOVR_DIR' ) && define( 'WOOVR_DIR', plugin_dir_path( __FILE__ ) );
@@ -568,16 +568,16 @@ if ( ! function_exists( 'woovr_init' ) ) {
 					$hide_unpurchasable = apply_filters( 'woovr_hide_unpurchasable', self::get_setting( 'hide_unpurchasable', 'no' ), $product, $variation, $context );
 
 					// settings
-					$selector          = self::get_setting( 'selector', 'default' );
-					$show_name         = self::get_setting( 'variation_name', 'formatted' );
-					$product_name      = self::get_setting( 'product_name', 'yes' );
-					$show_image        = self::get_setting( 'show_image', 'yes' );
-					$show_price        = self::get_setting( 'show_price', 'yes' );
-					$show_availability = self::get_setting( 'show_availability', 'yes' );
-					$show_description  = self::get_setting( 'show_description', 'yes' );
-					$clear_label       = self::get_setting( 'clear_label', esc_html__( 'Choose an option', 'wpc-variations-radio-buttons' ) );
-					$clear_image       = self::get_setting( 'clear_image', 'placeholder' );
-					$clear_image_id    = self::get_setting( 'clear_image_id', 0 );
+					$selector          = apply_filters( 'woovr_default_selector', self::get_setting( 'selector', 'default' ), $product, $variation, $context );
+					$show_name         = apply_filters( 'woovr_default_variation_name', self::get_setting( 'variation_name', 'formatted' ), $product, $variation, $context );
+					$product_name      = apply_filters( 'woovr_default_product_name', self::get_setting( 'product_name', 'yes' ), $product, $variation, $context );
+					$show_image        = apply_filters( 'woovr_default_show_image', self::get_setting( 'show_image', 'yes' ), $product, $variation, $context );
+					$show_price        = apply_filters( 'woovr_default_show_price', self::get_setting( 'show_price', 'yes' ), $product, $variation, $context );
+					$show_availability = apply_filters( 'woovr_default_show_availability', self::get_setting( 'show_availability', 'yes' ), $product, $variation, $context );
+					$show_description  = apply_filters( 'woovr_default_show_description', self::get_setting( 'show_description', 'yes' ), $product, $variation, $context );
+					$clear_label       = apply_filters( 'woovr_default_clear_label', self::get_setting( 'clear_label', esc_html__( 'Choose an option', 'wpc-variations-radio-buttons' ) ), $product, $variation, $context );
+					$clear_image       = apply_filters( 'woovr_default_clear_image', self::get_setting( 'clear_image', 'placeholder' ), $product, $variation, $context );
+					$clear_image_id    = apply_filters( 'woovr_default_clear_image_id', self::get_setting( 'clear_image_id', 0 ), $product, $variation, $context );
 
 					if ( $active === 'yes' ) {
 						// overwrite settings
@@ -592,10 +592,14 @@ if ( ! function_exists( 'woovr_init' ) ) {
 						$clear_image_id    = get_post_meta( $product_id, '_woovr_clear_image_id', true ) ?: $clear_image_id;
 					}
 
+					if ( empty( $clear_label ) ) {
+						$clear_label = esc_html__( 'Choose an option', 'wpc-variations-radio-buttons' );
+					}
+
 					// apply filters
-					$clear_label       = apply_filters( 'woovr_clear_label', $clear_label, $product );
-					$clear_image       = apply_filters( 'woovr_clear_image', $clear_image, $product );
-					$clear_image_id    = apply_filters( 'woovr_clear_image_id', $clear_image_id, $product );
+					$clear_label       = apply_filters( 'woovr_clear_label', $clear_label, $product, $variation, $context );
+					$clear_image       = apply_filters( 'woovr_clear_image', $clear_image, $product, $variation, $context );
+					$clear_image_id    = apply_filters( 'woovr_clear_image_id', $clear_image_id, $product, $variation, $context );
 					$selector          = apply_filters( 'woovr_selector', $selector, $product, $variation, $context );
 					$show_name         = apply_filters( 'woovr_show_name', $show_name, $product, $variation, $context );
 					$show_image        = apply_filters( 'woovr_show_image', $show_image, $product, $variation, $context );

@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the WPC Variations Radio Buttons for WooCommerce plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: WPC Variations Radio Buttons for WooCommerce 3.3.0\n"
+"Project-Id-Version: WPC Variations Radio Buttons for WooCommerce 3.3.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpc-variations-radio-buttons\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2023-03-19T14:36:23+00:00\n"
+"POT-Creation-Date: 2023-03-20T03:19:20+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.5.0\n"
 "X-Domain: wpc-variations-radio-buttons\n"
@@ -148,6 +148,7 @@ msgstr ""
 
 #: wpc-variations-radio-buttons.php:235
 #: wpc-variations-radio-buttons.php:578
+#: wpc-variations-radio-buttons.php:596
 msgid "Choose an option"
 msgstr ""
 
@@ -248,26 +249,26 @@ msgstr ""
 msgid "Custom name"
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:958
+#: wpc-variations-radio-buttons.php:962
 msgid "Before variations wrap"
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:959
+#: wpc-variations-radio-buttons.php:963
 msgid "After variations wrap"
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:960
+#: wpc-variations-radio-buttons.php:964
 msgid "Before variations"
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:961
+#: wpc-variations-radio-buttons.php:965
 msgid "After variations"
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:962
+#: wpc-variations-radio-buttons.php:966
 msgid "Before variation"
 msgstr ""
 
-#: wpc-variations-radio-buttons.php:963
+#: wpc-variations-radio-buttons.php:967
 msgid "After variation"
 msgstr ""

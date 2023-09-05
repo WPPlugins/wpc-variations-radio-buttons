@@ -3,7 +3,7 @@
  * Plugin Name: WPC Variations Radio Buttons for WooCommerce
  * Plugin URI: https://wpclever.net/
  * Description: WPC Variations Radio Buttons will replace dropdown select with radio buttons for the buyer easier in selecting the variations.
- * Version: 3.4.1
+ * Version: 3.4.2
  * Author: WPClever
  * Author URI: https://wpclever.net
  * Text Domain: wpc-variations-radio-buttons
@@ -18,7 +18,7 @@ use Automattic\WooCommerce\Utilities\FeaturesUtil;
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.4.1' );
+! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.4.2' );
 ! defined( 'WOOVR_FILE' ) && define( 'WOOVR_FILE', __FILE__ );
 ! defined( 'WOOVR_URI' ) && define( 'WOOVR_URI', plugin_dir_url( __FILE__ ) );
 ! defined( 'WOOVR_DIR' ) && define( 'WOOVR_DIR', plugin_dir_path( __FILE__ ) );
@@ -97,6 +97,9 @@ if ( ! function_exists( 'woovr_init' ) ) {
 
 					// WPC Variation Duplicator
 					add_action( 'wpcvd_duplicated', [ $this, 'duplicate_variation' ], 99, 2 );
+
+					// WPC Variation Bulk Editor
+					add_action( 'wpcvb_bulk_update_variation', [ $this, 'bulk_update_variation' ], 99, 2 );
 
 					// HPOS compatibility
 					add_action( 'before_woocommerce_init', function () {
@@ -253,13 +256,17 @@ if ( ! function_exists( 'woovr_init' ) ) {
 												<span class="description"><?php esc_html_e( 'If you choose "Placeholder image", you can change it in WooCommerce > Settings > Products > Placeholder image.', 'wpc-variations-radio-buttons' ); ?></span>
 												<div class="woovr_clear_image_custom" style="display: none">
 													<?php wp_enqueue_media(); ?>
-													<span class="woovr_clear_image_preview" id="woovr_clear_image_preview">
-                                                        <?php if ( $clear_image_id ) {
-	                                                        echo '<img src="' . wp_get_attachment_url( $clear_image_id ) . '"/>';
-                                                        } ?>
-                                                    </span>
-													<input id="woovr_clear_image_upload" type="button" class="button" value="<?php esc_attr_e( 'Upload image', 'wpc-variations-radio-buttons' ); ?>"/>
-													<input type="hidden" name="woovr_settings[clear_image_id]" id="woovr_clear_image_id" value="<?php echo esc_attr( $clear_image_id ); ?>"/>
+													<span class="woovr_image_selector">
+														<input type="hidden" class="woovr_image_id" name="woovr_settings[clear_image_id]" value="<?php echo esc_attr( $clear_image_id ); ?>">
+														<span class="woovr_image_preview">
+															<?php if ( $clear_image_id ) {
+																echo '<span class="woovr_image_preview">' . wp_get_attachment_image( $clear_image_id ) . '<a class="woovr_image_remove button" href="#">' . esc_html__( 'Remove', 'wpc-variations-radio-buttons' ) . '</a></span>';
+															} else {
+																echo '<span class="woovr_image_preview">' . wc_placeholder_img() . '</span>';
+															} ?>
+														</span>
+														<a href="#" class="woovr_image_add button"><?php esc_attr_e( 'Upload image', 'wpc-variations-radio-buttons' ); ?></a>
+													</span>
 												</div>
 											</td>
 										</tr>
@@ -528,6 +535,20 @@ if ( ! function_exists( 'woovr_init' ) ) {
 						update_post_meta( $post_id, 'woovr_image_id', sanitize_text_field( $_POST['woovr_image_id'][ $post_id ] ) );
 					} else {
 						delete_post_meta( $post_id, 'woovr_image_id' );
+					}
+				}
+
+				function bulk_update_variation( $variation_id, $fields ) {
+					if ( ! empty( $fields['woovr_name'] ) ) {
+						update_post_meta( $variation_id, 'woovr_name', sanitize_text_field( $fields['woovr_name'] ) );
+					}
+
+					if ( ! empty( $fields['woovr_image'] ) ) {
+						update_post_meta( $variation_id, 'woovr_image', sanitize_text_field( $fields['woovr_image'] ) );
+					}
+
+					if ( ! empty( $fields['woovr_image_id'] ) ) {
+						update_post_meta( $variation_id, 'woovr_image_id', sanitize_text_field( $fields['woovr_image_id'] ) );
 					}
 				}
 

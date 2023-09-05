@@ -3,7 +3,7 @@
  * Plugin Name: WPC Variations Radio Buttons for WooCommerce
  * Plugin URI: https://wpclever.net/
  * Description: WPC Variations Radio Buttons will replace dropdown select with radio buttons for the buyer easier in selecting the variations.
- * Version: 3.1.6
+ * Version: 3.1.7
  * Author: WPClever
  * Author URI: https://wpclever.net
  * Text Domain: wpc-variations-radio-buttons
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.1.6' );
+! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.1.7' );
 ! defined( 'WOOVR_URI' ) && define( 'WOOVR_URI', plugin_dir_url( __FILE__ ) );
 ! defined( 'WOOVR_REVIEWS' ) && define( 'WOOVR_REVIEWS', 'https://wordpress.org/support/plugin/wpc-variations-radio-buttons/reviews/?filter=5' );
 ! defined( 'WOOVR_CHANGELOG' ) && define( 'WOOVR_CHANGELOG', 'https://wordpress.org/plugins/wpc-variations-radio-buttons/#developers' );
@@ -90,6 +90,7 @@ if ( ! function_exists( 'woovr_init' ) ) {
 					register_setting( 'woovr_settings', '_woovr_product_name' );
 					register_setting( 'woovr_settings', '_woovr_show_clear' );
 					register_setting( 'woovr_settings', '_woovr_clear_image' );
+					register_setting( 'woovr_settings', '_woovr_clear_label' );
 					register_setting( 'woovr_settings', '_woovr_clear_image_id' );
 					register_setting( 'woovr_settings', '_woovr_show_image' );
 					register_setting( 'woovr_settings', '_woovr_show_price' );
@@ -148,6 +149,7 @@ if ( ! function_exists( 'woovr_init' ) ) {
 								$show_price         = get_option( '_woovr_show_price', 'yes' );
 								$show_availability  = get_option( '_woovr_show_availability', 'yes' );
 								$show_description   = get_option( '_woovr_show_description', 'yes' );
+								$clear_label        = get_option( '_woovr_clear_label' );
 								$clear_image        = get_option( '_woovr_clear_image', 'placeholder' );
 								$clear_image_id     = get_option( '_woovr_clear_image_id', '' );
 								?>
@@ -201,6 +203,17 @@ if ( ! function_exists( 'woovr_init' ) ) {
                                                     <option value="no" <?php echo esc_attr( $show_clear === 'no' ? 'selected' : '' ); ?>><?php esc_html_e( 'No', 'wpc-variations-radio-buttons' ); ?></option>
                                                     <option value="yes" <?php echo esc_attr( $show_clear === 'yes' ? 'selected' : '' ); ?>><?php esc_html_e( 'Yes', 'wpc-variations-radio-buttons' ); ?></option>
                                                 </select>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th>
+												<?php esc_html_e( '"Choose an option" label', 'wpc-variations-radio-buttons' ); ?>
+                                            </th>
+                                            <td>
+                                                <input type="text" class="regular-text" name="_woovr_clear_label"
+                                                       placeholder="<?php esc_html_e( 'Choose an option', 'wpc-variations-radio-buttons' ); ?>"
+                                                       value="<?php echo esc_attr( $clear_label ); ?>"/> <span
+                                                        class="description"><?php esc_html_e( 'Leave blank to use the default text and its equivalent translation in multiple languages.', 'wpc-variations-radio-buttons' ); ?></span>
                                             </td>
                                         </tr>
                                         <tr>
@@ -698,6 +711,13 @@ if ( ! function_exists( 'woovr_init' ) ) {
 						$children_data = apply_filters( 'woovr_get_children_data', $children_data, $product );
 
 						if ( ! empty( $children_data ) ) {
+							// option none label
+							$clear_label = get_option( '_woovr_clear_label' );
+
+							if ( empty( $clear_label ) ) {
+								$clear_label = esc_html__( 'Choose an option', 'wpc-variations-radio-buttons' );
+							}
+
 							// option none image
 							$clear_image     = get_option( '_woovr_clear_image', 'placeholder' );
 							$clear_image_src = '';
@@ -747,7 +767,7 @@ if ( ! function_exists( 'woovr_init' ) ) {
 									}
 
 									echo '<div class="woovr-variation-info">';
-									echo '<div class="woovr-variation-name">' . apply_filters( 'woovr_clear_name', esc_html__( 'Choose an option', 'wpc-variations-radio-buttons' ), $product ) . '</div>';
+									echo '<div class="woovr-variation-name">' . apply_filters( 'woovr_clear_name', $clear_label, $product ) . '</div>';
 									echo '<div class="woovr-variation-description">' . apply_filters( 'woovr_clear_description', '', $product ) . '</div>';
 									echo '</div><!-- /woovr-variation-info -->';
 									echo '</div><!-- /woovr-variation -->';
@@ -870,7 +890,7 @@ if ( ! function_exists( 'woovr_init' ) ) {
 										'description'   => htmlentities( apply_filters( 'woovr_clear_description', '', $product ) ),
 										'availability'  => ''
 									) );
-									echo '<option value="0" ' . self::data_attributes( $data_attrs ) . '>' . esc_html__( 'Choose an option', 'wpc-variations-radio-buttons' ) . '</option>';
+									echo '<option value="0" ' . self::data_attributes( $data_attrs ) . '>' . apply_filters( 'woovr_clear_name', $clear_label, $product ) . '</option>';
 								}
 
 								foreach ( $children_data as $child_data ) {

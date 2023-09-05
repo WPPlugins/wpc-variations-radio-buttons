@@ -125,6 +125,15 @@
     display: block;
 }
 
+.woovr-variation-selector .dd-option.dd-option-without-desc, .woovr-variation-selector .dd-selected.dd-option-without-desc {
+    display: flex;
+    align-items: center;
+}
+
+.woovr-variation-selector .dd-option.dd-option-without-desc label, .woovr-variation-selector .dd-selected.dd-option-without-desc label {
+    flex-grow: 1;
+}
+
 /* Select2 */
 
 .wpc-select2-dropdown ul li {

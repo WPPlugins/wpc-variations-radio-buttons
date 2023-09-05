@@ -121,6 +121,20 @@ function woovr_init() {
           var _click = parseInt(_variations.attr('data-click'));
           var _selected = jQuery(data.original[0].children[data.selectedIndex]);
 
+          if (data.selectedData.value == 0) {
+            if (!_variations.find('.dd-selected .dd-desc').length) {
+              _variations.find('.dd-selected').
+                  addClass('dd-option-without-desc');
+              _variations.find('.dd-option-selected').
+                  addClass('dd-option-without-desc');
+            }
+          } else {
+            _variations.find('.dd-selected').
+                removeClass('dd-option-without-desc');
+            _variations.find('.dd-option-selected').
+                removeClass('dd-option-without-desc');
+          }
+
           woovr_do_select(_selected, _variations, _variations_form, _click);
         },
       });
@@ -174,15 +188,21 @@ function woovr_do_select(selected, variations, variations_form, click) {
 
         if (attrs !== null) {
           for (var key in attrs) {
+            var attr = key;
+
+            if (key.substr(0, 9) !== 'attribute') {
+              attr = 'attribute_' + key;
+            }
+
             if (!variations_form.find(
-                'select[name="' + key + '"] option[value="' + attrs[key] +
+                'select[name="' + attr + '"] option[value="' + attrs[key] +
                 '"]').length) {
-              variations_form.find('select[name="' + key + '"]').
+              variations_form.find('select[name="' + attr + '"]').
                   append('<option value="' + attrs[key] + '">' + attrs[key] +
                       '</option>');
             }
 
-            variations_form.find('select[name="' + key + '"]').val(attrs[key]);
+            variations_form.find('select[name="' + attr + '"]').val(attrs[key]);
           }
         }
       } else {

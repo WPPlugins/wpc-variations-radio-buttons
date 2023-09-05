@@ -3,7 +3,7 @@
  * Plugin Name: WPC Variations Radio Buttons for WooCommerce
  * Plugin URI: https://wpclever.net/
  * Description: WPC Variations Radio Buttons will replace dropdown select with radio buttons for the buyer easier in selecting the variations.
- * Version: 3.0.0
+ * Version: 3.0.1
  * Author: WPClever
  * Author URI: https://wpclever.net
  * Text Domain: wpc-variations-radio-buttons
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.0.0' );
+! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.0.1' );
 ! defined( 'WOOVR_URI' ) && define( 'WOOVR_URI', plugin_dir_url( __FILE__ ) );
 ! defined( 'WOOVR_PATH' ) && define( 'WOOVR_PATH', plugin_dir_path( __FILE__ ) );
 ! defined( 'WOOVR_REVIEWS' ) && define( 'WOOVR_REVIEWS', 'https://wordpress.org/support/plugin/wpc-variations-radio-buttons/reviews/?filter=5' );
@@ -612,6 +612,8 @@ if ( ! function_exists( 'woovr_init' ) ) {
 					$show_description  = apply_filters( 'woovr_show_description', $show_description, $product, $variation, $context );
 
 					// default attributes
+					$df_attrs = [];
+
 					if ( $variation ) {
 						$df_attrs_o = $variation->get_attributes();
 					} else {
@@ -740,7 +742,9 @@ if ( ! function_exists( 'woovr_init' ) ) {
 										$child_name_arr = [];
 
 										foreach ( $child_data['attrs'] as $k => $a ) {
-											if ( $t = get_term_by( 'name', $a, str_replace( 'attribute_', '', $k ) ) ) {
+											if ( $t = get_term_by( 'slug', $a, str_replace( 'attribute_', '', $k ) ) ) {
+												$n = $t->name;
+											} elseif ( $t = get_term_by( 'name', $a, str_replace( 'attribute_', '', $k ) ) ) {
 												$n = $t->name;
 											} else {
 												$n = $a;
@@ -855,7 +859,9 @@ if ( ! function_exists( 'woovr_init' ) ) {
 										$child_name_arr = [];
 
 										foreach ( $child_data['attrs'] as $k => $a ) {
-											if ( $t = get_term_by( 'name', $a, str_replace( 'attribute_', '', $k ) ) ) {
+											if ( $t = get_term_by( 'slug', $a, str_replace( 'attribute_', '', $k ) ) ) {
+												$n = $t->name;
+											} elseif ( $t = get_term_by( 'name', $a, str_replace( 'attribute_', '', $k ) ) ) {
 												$n = $t->name;
 											} else {
 												$n = $a;

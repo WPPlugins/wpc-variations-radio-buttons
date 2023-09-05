@@ -3,22 +3,21 @@
  * Plugin Name: WPC Variations Radio Buttons for WooCommerce
  * Plugin URI: https://wpclever.net/
  * Description: WPC Variations Radio Buttons will replace dropdown select with radio buttons for the buyer easier in selecting the variations.
- * Version: 3.1.2
+ * Version: 3.1.3
  * Author: WPClever
  * Author URI: https://wpclever.net
  * Text Domain: wpc-variations-radio-buttons
  * Domain Path: /languages/
  * Requires at least: 4.0
- * Tested up to: 5.9
+ * Tested up to: 6.0
  * WC requires at least: 3.0
  * WC tested up to: 6.5
  */
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.1.2' );
+! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.1.3' );
 ! defined( 'WOOVR_URI' ) && define( 'WOOVR_URI', plugin_dir_url( __FILE__ ) );
-! defined( 'WOOVR_PATH' ) && define( 'WOOVR_PATH', plugin_dir_path( __FILE__ ) );
 ! defined( 'WOOVR_REVIEWS' ) && define( 'WOOVR_REVIEWS', 'https://wordpress.org/support/plugin/wpc-variations-radio-buttons/reviews/?filter=5' );
 ! defined( 'WOOVR_CHANGELOG' ) && define( 'WOOVR_CHANGELOG', 'https://wordpress.org/plugins/wpc-variations-radio-buttons/#developers' );
 ! defined( 'WOOVR_DISCUSSION' ) && define( 'WOOVR_DISCUSSION', 'https://wordpress.org/support/plugin/wpc-variations-radio-buttons' );
@@ -27,7 +26,7 @@ defined( 'ABSPATH' ) || exit;
 include 'includes/wpc-dashboard.php';
 include 'includes/wpc-menu.php';
 include 'includes/wpc-kit.php';
-include 'includes/wpc-notice.php';
+//include 'includes/wpc-notice.php';
 
 if ( ! function_exists( 'woovr_init' ) ) {
 	add_action( 'plugins_loaded', 'woovr_init', 11 );
@@ -956,8 +955,6 @@ if ( ! function_exists( 'woovr_init' ) ) {
 			new WPClever_Woovr();
 		}
 	}
-} else {
-	add_action( 'admin_notices', 'woovr_notice_premium' );
 }
 
 if ( ! function_exists( 'woovr_combinations' ) ) {
@@ -982,17 +979,6 @@ if ( ! function_exists( 'woovr_notice_wc' ) ) {
 		?>
         <div class="error">
             <p><strong>WPC Variations Radio Buttons</strong> requires WooCommerce version 3.0 or greater.</p>
-        </div>
-		<?php
-	}
-}
-
-if ( ! function_exists( 'woovr_notice_premium' ) ) {
-	function woovr_notice_premium() {
-		?>
-        <div class="error">
-            <p>Seems you're using both free and premium version of <strong>WPC Variations Radio Buttons</strong>. Please
-                deactivate the free version when using the premium version.</p>
         </div>
 		<?php
 	}

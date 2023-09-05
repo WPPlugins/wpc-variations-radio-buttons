@@ -116,8 +116,7 @@ function woovr_init() {
 
     if (_variations.hasClass('woovr-variations-ddslick')) {
       _select.ddslick({
-        width: '100%',
-        onSelected: function(data) {
+        width: '100%', onSelected: function(data) {
           var _click = parseInt(_variations.attr('data-click'));
           var _selected = jQuery(data.original[0].children[data.selectedIndex]);
 
@@ -163,17 +162,14 @@ function woovr_select2_state(state) {
   var $state;
 
   if (jQuery(state.element).attr('data-imagesrc') != '') {
-    $state = jQuery(
-        '<span class="image"><img src="' +
+    $state = jQuery('<span class="image"><img src="' +
         jQuery(state.element).attr('data-imagesrc') +
         '"/></span><span class="info"><span>' + state.text + '</span> <span>' +
-        jQuery(state.element).attr('data-description') + '</span></span>',
-    );
+        jQuery(state.element).attr('data-description') + '</span></span>');
   } else {
     $state = jQuery(
         '<span class="info"><span>' + state.text + '</span> <span>' +
-        jQuery(state.element).attr('data-description') + '</span></span>',
-    );
+        jQuery(state.element).attr('data-description') + '</span></span>');
   }
 
   return $state;
@@ -194,13 +190,22 @@ function woovr_do_select(selected, variations, variations_form, click) {
               attr = 'attribute_' + key;
             }
 
-            if (!variations_form.find(
-                'select[name="' + attr + '"] option[value="' +
-                jQuery.escapeSelector(attrs[key]) +
-                '"]').length) {
-              variations_form.find('select[name="' + attr + '"]').
-                  append('<option value="' + attrs[key] + '">' + attrs[key] +
-                      '</option>');
+            if (jQuery.isFunction(jQuery.escapeSelector)) {
+              if (!variations_form.find(
+                  'select[name="' + attr + '"] option[value="' +
+                  jQuery.escapeSelector(attrs[key]) + '"]').length) {
+                variations_form.find('select[name="' + attr + '"]').
+                    append('<option value="' + attrs[key] + '">' + attrs[key] +
+                        '</option>');
+              }
+            } else {
+              if (!variations_form.find(
+                  'select[name="' + attr + '"] option[value="' + attrs[key] +
+                  '"]').length) {
+                variations_form.find('select[name="' + attr + '"]').
+                    append('<option value="' + attrs[key] + '">' + attrs[key] +
+                        '</option>');
+              }
             }
 
             variations_form.find('select[name="' + attr + '"]').val(attrs[key]);

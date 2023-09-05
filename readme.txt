@@ -4,7 +4,7 @@ Donate link: https://wpclever.net
 Tags: woocommerce, woo, wpc, radio, buttons, variations
 Requires at least: 4.0
 Tested up to: 5.9
-Stable tag: 3.1.0
+Stable tag: 3.1.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,7 +25,7 @@ Visit our [live demo](https://demo.wpclever.net/woovr/ "live demo") here to see 
 - Choose to display image, price, or stock status of variations.
 - Combine all attributes/variation into one screen display
 - Compatible with all WP themes, WooCommerce & WPClever plugins
-- RTL support
+- RTL support for better displaying right-to-left languages
 - WPML compatible - it’s possible to build multilingual sites
 
 = Not what you needed? =
@@ -59,6 +59,9 @@ Visit [plugin documentation website](https://wpclever.net?utm_source=doc&utm_med
 4. Go to WPClever > Variations Radio Buttons to change settings
 
 == Changelog ==
+
+= 3.1.1 =
+* Fixed: Error when adding custom name for variation
 
 = 3.1.0 =
 * Updated: Optimized the code
@@ -146,7 +149,7 @@ Visit [plugin documentation website](https://wpclever.net?utm_source=doc&utm_med
 * Updated: Compatible with WordPress 5.7 WooCommerce 5.1
 
 = 2.3.1 =
-* Added: RTL support
+* Added: RTL support for better displaying right-to-left languages
 * Updated: Compatible with WordPress 5.6.1 WooCommerce 5.0
 
 = 2.3.0 =

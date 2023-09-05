@@ -3,7 +3,7 @@
  * Plugin Name: WPC Variations Radio Buttons for WooCommerce
  * Plugin URI: https://wpclever.net/
  * Description: WPC Variations Radio Buttons will replace dropdown select with radio buttons for the buyer easier in selecting the variations.
- * Version: 3.1.0
+ * Version: 3.1.1
  * Author: WPClever
  * Author URI: https://wpclever.net
  * Text Domain: wpc-variations-radio-buttons
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.1.0' );
+! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.1.1' );
 ! defined( 'WOOVR_URI' ) && define( 'WOOVR_URI', plugin_dir_url( __FILE__ ) );
 ! defined( 'WOOVR_PATH' ) && define( 'WOOVR_PATH', plugin_dir_path( __FILE__ ) );
 ! defined( 'WOOVR_REVIEWS' ) && define( 'WOOVR_REVIEWS', 'https://wordpress.org/support/plugin/wpc-variations-radio-buttons/reviews/?filter=5' );
@@ -132,7 +132,7 @@ if ( ! function_exists( 'woovr_init' ) ) {
 								$clear_image_id     = get_option( '_woovr_clear_image_id', '' );
 								?>
                                 <form method="post" action="options.php">
-									<?php wp_nonce_field( 'update-options' ) ?>
+									<?php wp_nonce_field( 'update-options' ); ?>
                                     <table class="form-table">
                                         <tr>
                                             <th>
@@ -510,7 +510,7 @@ if ( ! function_exists( 'woovr_init' ) ) {
 
 				function save_variation_settings( $post_id ) {
 					if ( isset( $_POST['woovr_name'][ $post_id ] ) ) {
-						update_post_meta( $post_id, 'woovr_name', sanitize_url( $_POST['woovr_name'][ $post_id ] ) );
+						update_post_meta( $post_id, 'woovr_name', sanitize_text_field( $_POST['woovr_name'][ $post_id ] ) );
 					} else {
 						delete_post_meta( $post_id, 'woovr_name' );
 					}

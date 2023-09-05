@@ -71,3 +71,24 @@
     top: -6px;
     left: 15px;
 }
+
+.woovr_image_preview {
+    display: flex;
+    align-items: center;
+}
+
+.woovr_image_preview img {
+    width: 30px;
+    height: 30px;
+    border-radius: 3px;
+}
+
+.woovr_image_selector {
+    display: flex;
+    align-items: center;
+    margin-top: 5px;
+}
+
+.woovr_image_selector .button {
+    margin-left: 5px;
+}

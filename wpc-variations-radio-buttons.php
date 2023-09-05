@@ -3,7 +3,7 @@
  * Plugin Name: WPC Variations Radio Buttons for WooCommerce
  * Plugin URI: https://wpclever.net/
  * Description: WPC Variations Radio Buttons will replace dropdown select with radio buttons for the buyer easier in selecting the variations.
- * Version: 3.1.4
+ * Version: 3.1.5
  * Author: WPClever
  * Author URI: https://wpclever.net
  * Text Domain: wpc-variations-radio-buttons
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.1.4' );
+! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.1.5' );
 ! defined( 'WOOVR_URI' ) && define( 'WOOVR_URI', plugin_dir_url( __FILE__ ) );
 ! defined( 'WOOVR_REVIEWS' ) && define( 'WOOVR_REVIEWS', 'https://wordpress.org/support/plugin/wpc-variations-radio-buttons/reviews/?filter=5' );
 ! defined( 'WOOVR_CHANGELOG' ) && define( 'WOOVR_CHANGELOG', 'https://wordpress.org/plugins/wpc-variations-radio-buttons/#developers' );
@@ -119,7 +119,7 @@ if ( ! function_exists( 'woovr_init' ) ) {
 								$active             = get_option( '_woovr_active', 'yes' );
 								$hide_unpurchasable = get_option( '_woovr_hide_unpurchasable', 'no' );
 								$selector           = get_option( '_woovr_selector', 'default' );
-								$variation_name     = get_option( '_woovr_variation_name', 'formatted' );
+								$show_name          = get_option( '_woovr_variation_name', 'formatted' );
 								$product_name       = get_option( '_woovr_product_name', 'yes' );
 								$show_clear         = get_option( '_woovr_show_clear', 'yes' );
 								$show_image         = get_option( '_woovr_show_image', 'yes' );
@@ -213,8 +213,8 @@ if ( ! function_exists( 'woovr_init' ) ) {
                                             <th><?php esc_html_e( 'Variation name', 'wpc-variations-radio-buttons' ); ?></th>
                                             <td>
                                                 <select name="_woovr_variation_name">
-                                                    <option value="formatted" <?php echo esc_attr( $variation_name === 'formatted' ? 'selected' : '' ); ?>><?php esc_html_e( 'Formatted without attribute label (e.g Green, M)', 'wpc-variations-radio-buttons' ); ?></option>
-                                                    <option value="formatted_label" <?php echo esc_attr( $variation_name === 'formatted_label' ? 'selected' : '' ); ?>><?php esc_html_e( 'Formatted with attribute label (e.g Color: Green, Size: M)', 'wpc-variations-radio-buttons' ); ?></option>
+                                                    <option value="formatted" <?php echo esc_attr( $show_name === 'formatted' ? 'selected' : '' ); ?>><?php esc_html_e( 'Formatted without attribute label (e.g Green, M)', 'wpc-variations-radio-buttons' ); ?></option>
+                                                    <option value="formatted_label" <?php echo esc_attr( $show_name === 'formatted_label' ? 'selected' : '' ); ?>><?php esc_html_e( 'Formatted with attribute label (e.g Color: Green, Size: M)', 'wpc-variations-radio-buttons' ); ?></option>
                                                 </select>
                                             </td>
                                         </tr>
@@ -371,7 +371,7 @@ if ( ! function_exists( 'woovr_init' ) ) {
 					$post_id           = $post->ID;
 					$active            = get_post_meta( $post_id, '_woovr_active', true ) ?: 'default';
 					$selector          = get_post_meta( $post_id, '_woovr_selector', true ) ?: 'default';
-					$variation_name    = get_post_meta( $post_id, '_woovr_variation_name', true ) ?: 'formatted';
+					$show_name         = get_post_meta( $post_id, '_woovr_variation_name', true ) ?: 'formatted';
 					$show_image        = get_post_meta( $post_id, '_woovr_show_image', true ) ?: 'yes';
 					$show_price        = get_post_meta( $post_id, '_woovr_show_price', true ) ?: 'yes';
 					$show_description  = get_post_meta( $post_id, '_woovr_show_description', true ) ?: 'yes';
@@ -417,8 +417,8 @@ if ( ! function_exists( 'woovr_init' ) ) {
                             <div class="woovr_td"><?php esc_html_e( 'Variation name', 'wpc-variations-radio-buttons' ); ?></div>
                             <div class="woovr_td">
                                 <select name="_woovr_variation_name">
-                                    <option value="formatted" <?php echo esc_attr( $variation_name === 'formatted' ? 'selected' : '' ); ?>><?php esc_html_e( 'Formatted without attribute label (e.g Green, M)', 'wpc-variations-radio-buttons' ); ?></option>
-                                    <option value="formatted_label" <?php echo esc_attr( $variation_name === 'formatted_label' ? 'selected' : '' ); ?>><?php esc_html_e( 'Formatted with attribute label (e.g Color: Green, Size: M)', 'wpc-variations-radio-buttons' ); ?></option>
+                                    <option value="formatted" <?php echo esc_attr( $show_name === 'formatted' ? 'selected' : '' ); ?>><?php esc_html_e( 'Formatted without attribute label (e.g Green, M)', 'wpc-variations-radio-buttons' ); ?></option>
+                                    <option value="formatted_label" <?php echo esc_attr( $show_name === 'formatted_label' ? 'selected' : '' ); ?>><?php esc_html_e( 'Formatted with attribute label (e.g Color: Green, Size: M)', 'wpc-variations-radio-buttons' ); ?></option>
                                 </select>
                             </div>
                         </div>
@@ -589,7 +589,7 @@ if ( ! function_exists( 'woovr_init' ) ) {
 
 					// settings
 					$selector          = get_option( '_woovr_selector', 'default' );
-					$variation_name    = get_option( '_woovr_variation_name', 'formatted' );
+					$show_name         = get_option( '_woovr_variation_name', 'formatted' );
 					$product_name      = get_option( '_woovr_product_name', 'yes' );
 					$show_image        = get_option( '_woovr_show_image', 'yes' );
 					$show_price        = get_option( '_woovr_show_price', 'yes' );
@@ -599,7 +599,7 @@ if ( ! function_exists( 'woovr_init' ) ) {
 					if ( $active === 'yes' ) {
 						// overwrite settings
 						$selector          = get_post_meta( $product_id, '_woovr_selector', true ) ?: $selector;
-						$variation_name    = get_post_meta( $product_id, '_woovr_variation_name', true ) ?: $variation_name;
+						$show_name         = get_post_meta( $product_id, '_woovr_variation_name', true ) ?: $show_name;
 						$show_image        = get_post_meta( $product_id, '_woovr_show_image', true ) ?: $show_image;
 						$show_price        = get_post_meta( $product_id, '_woovr_show_price', true ) ?: $show_price;
 						$show_availability = get_post_meta( $product_id, '_woovr_show_availability', true ) ?: $show_availability;
@@ -608,7 +608,7 @@ if ( ! function_exists( 'woovr_init' ) ) {
 
 					// apply filters
 					$selector          = apply_filters( 'woovr_selector', $selector, $product, $variation, $context );
-					$variation_name    = apply_filters( 'woovr_variation_name', $variation_name, $product, $variation, $context );
+					$show_name         = apply_filters( 'woovr_show_name', $show_name, $product, $variation, $context );
 					$show_image        = apply_filters( 'woovr_show_image', $show_image, $product, $variation, $context );
 					$show_price        = apply_filters( 'woovr_show_price', $show_price, $product, $variation, $context );
 					$show_availability = apply_filters( 'woovr_show_availability', $show_availability, $product, $variation, $context );
@@ -757,7 +757,7 @@ if ( ! function_exists( 'woovr_init' ) ) {
 												$n = $a;
 											}
 
-											if ( $variation_name === 'formatted_label' ) {
+											if ( $show_name === 'formatted_label' ) {
 												$child_name_arr[] = wc_attribute_label( str_replace( 'attribute_', '', $k ), $product ) . ': ' . $n;
 											} else {
 												$child_name_arr[] = $n;
@@ -876,7 +876,7 @@ if ( ! function_exists( 'woovr_init' ) ) {
 												$n = $a;
 											}
 
-											if ( $variation_name === 'formatted_label' ) {
+											if ( $show_name === 'formatted_label' ) {
 												$child_name_arr[] = wc_attribute_label( str_replace( 'attribute_', '', $k ), $product ) . ': ' . $n;
 											} else {
 												$child_name_arr[] = $n;

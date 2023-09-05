@@ -3,7 +3,7 @@
  * Plugin Name: WPC Variations Radio Buttons for WooCommerce
  * Plugin URI: https://wpclever.net/
  * Description: WPC Variations Radio Buttons will replace dropdown select with radio buttons for the buyer easier in selecting the variations.
- * Version: 3.3.3
+ * Version: 3.4.0
  * Author: WPClever
  * Author URI: https://wpclever.net
  * Text Domain: wpc-variations-radio-buttons
@@ -11,14 +11,14 @@
  * Requires at least: 4.0
  * Tested up to: 6.2
  * WC requires at least: 3.0
- * WC tested up to: 7.6
+ * WC tested up to: 7.7
  */
 
 use Automattic\WooCommerce\Utilities\FeaturesUtil;
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.3.3' );
+! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.4.0' );
 ! defined( 'WOOVR_FILE' ) && define( 'WOOVR_FILE', __FILE__ );
 ! defined( 'WOOVR_URI' ) && define( 'WOOVR_URI', plugin_dir_url( __FILE__ ) );
 ! defined( 'WOOVR_DIR' ) && define( 'WOOVR_DIR', plugin_dir_path( __FILE__ ) );
@@ -588,7 +588,7 @@ if ( ! function_exists( 'woovr_init' ) ) {
 					self::woovr_variations_form( $product, $variation, $context );
 				}
 
-				public static function woovr_variations_form( $product, $variation = false, $context = '' ) {
+				public static function woovr_variations_form( $product, $variation = false, $context = '', $allowed_terms = [] ) {
 					$product_id         = $product->get_id();
 					$unique_id          = uniqid( 'woovr_' . $product_id . '_' ); // compatible with WPC Product Bundles
 					$active             = apply_filters( 'woovr_active', get_post_meta( $product_id, '_woovr_active', true ) ?: 'default', $product, $variation, $context );
@@ -693,15 +693,33 @@ if ( ! function_exists( 'woovr_init' ) ) {
 								if ( $a === '' ) {
 									if ( $product_attrs[ $k ]->get_id() ) {
 										foreach ( $product_attrs[ $k ]->get_terms() as $term ) {
+											if ( ! empty( $allowed_terms ) && ! empty( $allowed_terms[ $k ] ) ) {
+												if ( ! in_array( $term->slug, $allowed_terms[ $k ] ) ) {
+													continue;
+												}
+											}
+
 											$attrs[ 'attribute_' . $k ][] = $term->slug;
 										}
 									} else {
 										// custom attribute
 										foreach ( $product_attrs[ $k ]->get_options() as $option ) {
+											if ( ! empty( $allowed_terms ) && ! empty( $allowed_terms[ $k ] ) ) {
+												if ( ! in_array( $option, $allowed_terms[ $k ] ) ) {
+													continue;
+												}
+											}
+
 											$attrs[ 'attribute_' . $k ][] = $option;
 										}
 									}
 								} else {
+									if ( ! empty( $allowed_terms ) && ! empty( $allowed_terms[ $k ] ) ) {
+										if ( ! in_array( $a, $allowed_terms[ $k ] ) ) {
+											continue 2;
+										}
+									}
+
 									$attrs[ 'attribute_' . $k ][] = $a;
 								}
 							}

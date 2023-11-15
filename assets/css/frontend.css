@@ -130,8 +130,12 @@
     display: block;
 }
 
+.woovr-variation-selector .dd-option, .woovr-variation-selector .dd-selected {
+    display: block !important;
+}
+
 .woovr-variation-selector .dd-option.dd-option-without-desc, .woovr-variation-selector .dd-selected.dd-option-without-desc {
-    display: flex;
+    display: flex !important;
     align-items: center;
 }
 

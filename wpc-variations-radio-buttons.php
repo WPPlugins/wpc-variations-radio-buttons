@@ -3,7 +3,7 @@
  * Plugin Name: WPC Variations Radio Buttons for WooCommerce
  * Plugin URI: https://wpclever.net/
  * Description: WPC Variations Radio Buttons will replace dropdown select with radio buttons for the buyer easier in selecting the variations.
- * Version: 3.4.6
+ * Version: 3.4.7
  * Author: WPClever
  * Author URI: https://wpclever.net
  * Text Domain: wpc-variations-radio-buttons
@@ -11,14 +11,13 @@
  * Requires at least: 4.0
  * Tested up to: 6.3
  * WC requires at least: 3.0
- * WC tested up to: 8.0
+ * WC tested up to: 8.1
  */
-
-use Automattic\WooCommerce\Utilities\FeaturesUtil;
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.4.6' );
+! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.4.7' );
+! defined( 'WOOVR_LITE' ) && define( 'WOOVR_LITE', __FILE__ );
 ! defined( 'WOOVR_FILE' ) && define( 'WOOVR_FILE', __FILE__ );
 ! defined( 'WOOVR_URI' ) && define( 'WOOVR_URI', plugin_dir_url( __FILE__ ) );
 ! defined( 'WOOVR_DIR' ) && define( 'WOOVR_DIR', plugin_dir_path( __FILE__ ) );
@@ -30,6 +29,7 @@ defined( 'ABSPATH' ) || exit;
 
 include 'includes/dashboard/wpc-dashboard.php';
 include 'includes/kit/wpc-kit.php';
+include 'includes/hpos.php';
 
 if ( ! function_exists( 'woovr_init' ) ) {
 	add_action( 'plugins_loaded', 'woovr_init', 11 );
@@ -99,13 +99,6 @@ if ( ! function_exists( 'woovr_init' ) ) {
 
 					// WPC Variation Bulk Editor
 					add_action( 'wpcvb_bulk_update_variation', [ $this, 'bulk_update_variation' ], 99, 2 );
-
-					// HPOS compatibility
-					add_action( 'before_woocommerce_init', function () {
-						if ( class_exists( '\Automattic\WooCommerce\Utilities\FeaturesUtil' ) ) {
-							FeaturesUtil::declare_compatibility( 'custom_order_tables', WOOVR_FILE );
-						}
-					} );
 				}
 
 				public static function get_settings() {

@@ -3,20 +3,20 @@
  * Plugin Name: WPC Variations Radio Buttons for WooCommerce
  * Plugin URI: https://wpclever.net/
  * Description: WPC Variations Radio Buttons will replace dropdown select with radio buttons for the buyer easier in selecting the variations.
- * Version: 3.4.7
+ * Version: 3.4.8
  * Author: WPClever
  * Author URI: https://wpclever.net
  * Text Domain: wpc-variations-radio-buttons
  * Domain Path: /languages/
  * Requires at least: 4.0
- * Tested up to: 6.3
+ * Tested up to: 6.4
  * WC requires at least: 3.0
- * WC tested up to: 8.1
+ * WC tested up to: 8.2
  */
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.4.7' );
+! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.4.8' );
 ! defined( 'WOOVR_LITE' ) && define( 'WOOVR_LITE', __FILE__ );
 ! defined( 'WOOVR_FILE' ) && define( 'WOOVR_FILE', __FILE__ );
 ! defined( 'WOOVR_URI' ) && define( 'WOOVR_URI', plugin_dir_url( __FILE__ ) );
@@ -402,7 +402,11 @@ if ( ! function_exists( 'woovr_init' ) ) {
 					return (array) $links;
 				}
 
-				function admin_enqueue_scripts() {
+				function admin_enqueue_scripts( $hook ) {
+					if ( apply_filters( 'woovr_ignore_backend_scripts', false, $hook ) ) {
+						return null;
+					}
+
 					wp_enqueue_style( 'woovr-backend', WOOVR_URI . 'assets/css/backend.css', [], WOOVR_VERSION );
 					wp_enqueue_script( 'woovr-backend', WOOVR_URI . 'assets/js/backend.js', [ 'jquery' ], WOOVR_VERSION, true );
 					wp_localize_script( 'woovr-backend', 'woovr_vars', [
@@ -859,10 +863,8 @@ if ( ! function_exists( 'woovr_init' ) ) {
 									}
 
 									$child_image_src = esc_url( apply_filters( 'woovr_variation_image_src', $child_image_src, $child_product ) );
-
-									$child_images = array_filter( explode( ',', get_post_meta( $child_id, 'wpcvi_images', true ) ) );
-
-									$data_attrs = apply_filters( 'woovr_data_attributes', [
+									$child_images    = array_filter( explode( ',', get_post_meta( $child_id, 'wpcvi_images', true ) ) );
+									$data_attrs      = apply_filters( 'woovr_data_attributes', [
 										'id'            => $child_id,
 										'pid'           => $product_id,
 										'sku'           => $child_product->get_sku(),
@@ -1085,17 +1087,20 @@ if ( ! function_exists( 'woovr_init' ) ) {
 if ( ! function_exists( 'woovr_combinations' ) ) {
 	function woovr_combinations( $arrays ) {
 		$result = [ [] ];
+
 		foreach ( $arrays as $property => $property_values ) {
 			$tmp = [];
+
 			foreach ( $result as $result_item ) {
 				foreach ( $property_values as $property_value ) {
 					$tmp[] = array_merge( $result_item, [ $property => $property_value ] );
 				}
 			}
+
 			$result = $tmp;
 		}
 
-		return $result;
+		return apply_filters( 'woovr_combinations', $result );
 	}
 }
 

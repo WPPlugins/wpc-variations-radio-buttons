@@ -3,7 +3,7 @@
  * Plugin Name: WPC Variations Radio Buttons for WooCommerce
  * Plugin URI: https://wpclever.net/
  * Description: WPC Variations Radio Buttons will replace dropdown select with radio buttons for the buyer easier in selecting the variations.
- * Version: 3.4.8
+ * Version: 3.4.9
  * Author: WPClever
  * Author URI: https://wpclever.net
  * Text Domain: wpc-variations-radio-buttons
@@ -11,12 +11,12 @@
  * Requires at least: 4.0
  * Tested up to: 6.4
  * WC requires at least: 3.0
- * WC tested up to: 8.2
+ * WC tested up to: 8.4
  */
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.4.8' );
+! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.4.9' );
 ! defined( 'WOOVR_LITE' ) && define( 'WOOVR_LITE', __FILE__ );
 ! defined( 'WOOVR_FILE' ) && define( 'WOOVR_FILE', __FILE__ );
 ! defined( 'WOOVR_URI' ) && define( 'WOOVR_URI', plugin_dir_url( __FILE__ ) );
@@ -440,9 +440,28 @@ if ( ! function_exists( 'woovr_init' ) ) {
 				}
 
 				function product_data_panels() {
-					global $post;
-					$post_id = $post->ID;
-					$active  = get_post_meta( $post_id, '_woovr_active', true ) ?: 'default';
+					global $post, $thepostid, $product_object;
+
+					if ( $product_object instanceof WC_Product ) {
+						$product_id = $product_object->get_id();
+					} elseif ( is_numeric( $thepostid ) ) {
+						$product_id = $thepostid;
+					} elseif ( $post instanceof WP_Post ) {
+						$product_id = $post->ID;
+					} else {
+						$product_id = 0;
+					}
+
+					if ( ! $product_id ) {
+						?>
+                        <div id='woovr_settings' class='panel woocommerce_options_panel woovr_table'>
+                            <p style="padding: 0 12px; color: #c9356e"><?php esc_html_e( 'Product wasn\'t returned.', 'wpc-variations-radio-buttons' ); ?></p>
+                        </div>
+						<?php
+						return;
+					}
+
+					$active = get_post_meta( $product_id, '_woovr_active', true ) ?: 'default';
 					?>
                     <div id='woovr_settings' class='panel woocommerce_options_panel woovr_table'>
                         <div class="woovr_tr">

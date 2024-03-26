@@ -1,10 +1,11 @@
 === WPC Variations Radio Buttons for WooCommerce ===
 Contributors: wpclever
 Donate link: https://wpclever.net
-Tags: woocommerce, woo, wpc, radio, buttons, variations
+Tags: woocommerce, wpc, radio buttons, variation
 Requires at least: 4.0
 Tested up to: 6.4
-Stable tag: 3.5.0
+Version: 3.5.1
+Stable tag: 3.5.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,16 +41,6 @@ Please try other plugins from us:
 - [WPC Linked Variation](https://wordpress.org/plugins/wpc-linked-variation/ "WPC Linked Variation")
 - [WPC Additional Variation Images](https://wordpress.org/plugins/wpc-additional-variation-images/ "WPC Additional Variation Images")
 
-= Translators =
-
-Available languages: English (Default), Czech, French
-
-If you have created your own language pack, or have an update for an existing one, you can send [gettext PO and MO file](http://codex.wordpress.org/Translating_WordPress "Translating WordPress") to [us](https://wpclever.net/contact?utm_source=pot&utm_medium=woovr&utm_campaign=wporg "WPClever.net") so we can bundle it into WPC Variations Radio Buttons.
-
-= Rate us & Review =
-
-If you love our plugins, please give us a full five-star rating so that we know that our work is valued and appreciated. This will be the drive and motivation for us to further improve our plugins with more useful features. Tell us what you think and suggest some ways for improvement. We highly appreciate your support and love.
-
 == Installation ==
 
 1. Please make sure that you installed WooCommerce
@@ -58,6 +49,9 @@ If you love our plugins, please give us a full five-star rating so that we know 
 4. Go to WPClever > Variations Radio Buttons to change settings
 
 == Changelog ==
+
+= 3.5.1 =
+* Updated: Optimized the code
 
 = 3.5.0 =
 * Updated: Compatible with WP 6.4 & Woo 8.5

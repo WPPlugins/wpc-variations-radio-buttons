@@ -3,7 +3,7 @@
  * Plugin Name: WPC Variations Radio Buttons for WooCommerce
  * Plugin URI: https://wpclever.net/
  * Description: WPC Variations Radio Buttons will replace dropdown select with radio buttons for the buyer easier in selecting the variations.
- * Version: 3.5.1
+ * Version: 3.5.2
  * Author: WPClever
  * Author URI: https://wpclever.net
  * Text Domain: wpc-variations-radio-buttons
@@ -12,12 +12,12 @@
  * Requires at least: 4.0
  * Tested up to: 6.4
  * WC requires at least: 3.0
- * WC tested up to: 8.6
+ * WC tested up to: 8.7
  */
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.5.1' );
+! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.5.2' );
 ! defined( 'WOOVR_LITE' ) && define( 'WOOVR_LITE', __FILE__ );
 ! defined( 'WOOVR_FILE' ) && define( 'WOOVR_FILE', __FILE__ );
 ! defined( 'WOOVR_URI' ) && define( 'WOOVR_URI', plugin_dir_url( __FILE__ ) );
@@ -839,7 +839,8 @@ if ( ! function_exists( 'woovr_init' ) ) {
 									$child_id      = $child_data['id'];
 									$child_product = $child_data['product'];
 									$child_attrs   = htmlspecialchars( json_encode( $child_data['attrs'] ), ENT_QUOTES, 'UTF-8' );
-									$child_checked = $child_data['attrs'] == $df_attrs ? 'checked' : '';
+									$diff_attrs    = array_diff( $child_data['attrs'], $df_attrs ); // find selected option
+									$child_checked = empty( $diff_attrs ) ? 'checked' : '';
 
 									// get name
 									if ( ( $custom_name = get_post_meta( $child_id, 'woovr_name', true ) ) && ! empty( $custom_name ) ) {
@@ -1051,8 +1052,9 @@ if ( ! function_exists( 'woovr_init' ) ) {
 										'description'   => htmlentities( apply_filters( 'woovr_variation_info', $child_info, $child_product ) ),
 										'availability'  => htmlentities( wc_get_stock_html( $child_product ) )
 									], $child_product );
+									$diff_attrs = array_diff( $child_data['attrs'], $df_attrs ); // find selected option
 
-									echo '<option value="' . esc_attr( $child_id ) . '" ' . self::data_attributes( $data_attrs ) . ' ' . selected( $child_data['attrs'], $df_attrs, false ) . '>' . apply_filters( 'woovr_variation_name', $child_name, $child_product ) . '</option>';
+									echo '<option value="' . esc_attr( $child_id ) . '" ' . self::data_attributes( $data_attrs ) . ' ' . esc_attr( empty( $diff_attrs ) ? 'selected' : '' ) . '>' . apply_filters( 'woovr_variation_name', $child_name, $child_product ) . '</option>';
 								}
 
 								echo '</select></div><!-- /woovr-variation-selector -->';

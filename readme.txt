@@ -3,9 +3,9 @@ Contributors: wpclever
 Donate link: https://wpclever.net
 Tags: woocommerce, wpc, radio buttons, variation
 Requires at least: 4.0
-Tested up to: 6.4
-Version: 3.5.2
-Stable tag: 3.5.2
+Tested up to: 6.5
+Version: 3.5.3
+Stable tag: 3.5.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -49,6 +49,9 @@ Please try other plugins from us:
 4. Go to WPClever > Variations Radio Buttons to change settings
 
 == Changelog ==
+
+= 3.5.3 =
+* Added: Filter hook 'woovr_image_size'
 
 = 3.5.2 =
 * Fixed: Find correct selected option

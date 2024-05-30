@@ -3,7 +3,7 @@
  * Plugin Name: WPC Variations Radio Buttons for WooCommerce
  * Plugin URI: https://wpclever.net/
  * Description: WPC Variations Radio Buttons will replace dropdown select with radio buttons for the buyer easier in selecting the variations.
- * Version: 3.5.4
+ * Version: 3.5.5
  * Author: WPClever
  * Author URI: https://wpclever.net
  * Text Domain: wpc-variations-radio-buttons
@@ -12,12 +12,12 @@
  * Requires at least: 4.0
  * Tested up to: 6.5
  * WC requires at least: 3.0
- * WC tested up to: 8.8
+ * WC tested up to: 8.9
  */
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.5.4' );
+! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.5.5' );
 ! defined( 'WOOVR_LITE' ) && define( 'WOOVR_LITE', __FILE__ );
 ! defined( 'WOOVR_FILE' ) && define( 'WOOVR_FILE', __FILE__ );
 ! defined( 'WOOVR_URI' ) && define( 'WOOVR_URI', plugin_dir_url( __FILE__ ) );
@@ -340,22 +340,6 @@ if ( ! function_exists( 'woovr_init' ) ) {
                                                     </select> </label>
                                             </td>
                                         </tr>
-                                        <tr class="heading">
-                                            <th colspan="2"><?php esc_html_e( 'Suggestion', 'wpc-variations-radio-buttons' ); ?></th>
-                                        </tr>
-                                        <tr>
-                                            <td colspan="2">
-                                                To display custom engaging real-time messages on any wished positions, please install
-                                                <a href="https://wordpress.org/plugins/wpc-smart-messages/" target="_blank">WPC Smart Messages</a> plugin. It's free!
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td colspan="2">
-                                                Wanna save your precious time working on variations? Try our brand-new free plugin
-                                                <a href="https://wordpress.org/plugins/wpc-variation-bulk-editor/" target="_blank">WPC Variation Bulk Editor</a> and
-                                                <a href="https://wordpress.org/plugins/wpc-variation-duplicator/" target="_blank">WPC Variation Duplicator</a>.
-                                            </td>
-                                        </tr>
                                         <tr class="submit">
                                             <th colspan="2">
 												<?php settings_fields( 'woovr_settings' ); ?><?php submit_button(); ?>
@@ -376,6 +360,22 @@ if ( ! function_exists( 'woovr_init' ) ) {
                                     </ul>
                                 </div>
 							<?php } ?>
+                        </div><!-- /.wpclever_settings_page_content -->
+                        <div class="wpclever_settings_page_suggestion">
+                            <div class="wpclever_settings_page_suggestion_label">
+                                <span class="dashicons dashicons-yes-alt"></span> Suggestion
+                            </div>
+                            <div class="wpclever_settings_page_suggestion_content">
+                                <div>
+                                    To display custom engaging real-time messages on any wished positions, please install
+                                    <a href="https://wordpress.org/plugins/wpc-smart-messages/" target="_blank">WPC Smart Messages</a> plugin. It's free!
+                                </div>
+                                <div>
+                                    Wanna save your precious time working on variations? Try our brand-new free plugin
+                                    <a href="https://wordpress.org/plugins/wpc-variation-bulk-editor/" target="_blank">WPC Variation Bulk Editor</a> and
+                                    <a href="https://wordpress.org/plugins/wpc-variation-duplicator/" target="_blank">WPC Variation Duplicator</a>.
+                                </div>
+                            </div>
                         </div>
                     </div>
 					<?php

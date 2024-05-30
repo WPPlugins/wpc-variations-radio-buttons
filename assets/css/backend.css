@@ -1,3 +1,18 @@
+.woovr_table label {
+    float: none !important;
+    margin-left: 0 !important;
+    width: auto !important;
+}
+
+.woovr_table .woovr_active {
+    display: flex;
+    align-items: center;
+}
+
+.woovr_table .woovr_active label {
+    margin-right: 10px;
+}
+
 .woovr_table .woovr_tr {
     display: flex;
     padding: 12px;

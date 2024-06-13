@@ -3,7 +3,7 @@
  * Plugin Name: WPC Variations Radio Buttons for WooCommerce
  * Plugin URI: https://wpclever.net/
  * Description: WPC Variations Radio Buttons will replace dropdown select with radio buttons for the buyer easier in selecting the variations.
- * Version: 3.5.5
+ * Version: 3.5.6
  * Author: WPClever
  * Author URI: https://wpclever.net
  * Text Domain: wpc-variations-radio-buttons
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.5.5' );
+! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.5.6' );
 ! defined( 'WOOVR_LITE' ) && define( 'WOOVR_LITE', __FILE__ );
 ! defined( 'WOOVR_FILE' ) && define( 'WOOVR_FILE', __FILE__ );
 ! defined( 'WOOVR_URI' ) && define( 'WOOVR_URI', plugin_dir_url( __FILE__ ) );
@@ -597,7 +597,7 @@ if ( ! function_exists( 'woovr_init' ) ) {
 				}
 
 				function variation_get_name( $name, $product ) {
-					if ( ( $custom_name = get_post_meta( $product->get_id(), 'woovr_name', true ) ) && ! empty( $custom_name ) ) {
+					if ( apply_filters( 'woovr_variation_get_name', true ) && ( $custom_name = get_post_meta( $product->get_id(), 'woovr_name', true ) ) && ! empty( $custom_name ) ) {
 						return $custom_name;
 					}
 
@@ -893,16 +893,14 @@ if ( ! function_exists( 'woovr_init' ) ) {
 									}
 
 									// get image
-									if ( $child_product->get_image_id() ) {
-										$child_image     = wp_get_attachment_image_src( $child_product->get_image_id(), self::$image_size );
+									if ( $child_product->get_image_id() && ( $child_image = wp_get_attachment_image_src( $child_product->get_image_id(), self::$image_size ) ) ) {
 										$child_image_src = $child_image[0];
 									} else {
 										$child_image_src = wc_placeholder_img_src();
 									}
 
 									// custom image
-									if ( $child_image_id = get_post_meta( $child_id, 'woovr_image_id', true ) ) {
-										$child_image     = wp_get_attachment_image_src( absint( $child_image_id ), self::$image_size );
+									if ( ( $child_image_id = get_post_meta( $child_id, 'woovr_image_id', true ) ) && ( $child_image = wp_get_attachment_image_src( absint( $child_image_id ), self::$image_size ) ) ) {
 										$child_image_src = $child_image[0];
 									} elseif ( get_post_meta( $child_id, 'woovr_image', true ) ) {
 										$child_image_src = get_post_meta( $child_id, 'woovr_image', true );
@@ -1028,16 +1026,14 @@ if ( ! function_exists( 'woovr_init' ) ) {
 									}
 
 									// get image
-									if ( $child_product->get_image_id() ) {
-										$child_image     = wp_get_attachment_image_src( $child_product->get_image_id(), self::$image_size );
+									if ( $child_product->get_image_id() && ( $child_image = wp_get_attachment_image_src( $child_product->get_image_id(), self::$image_size ) ) ) {
 										$child_image_src = $child_image[0];
 									} else {
 										$child_image_src = wc_placeholder_img_src();
 									}
 
 									// custom image
-									if ( $child_image_id = get_post_meta( $child_id, 'woovr_image_id', true ) ) {
-										$child_image     = wp_get_attachment_image_src( absint( $child_image_id ), self::$image_size );
+									if ( ( $child_image_id = get_post_meta( $child_id, 'woovr_image_id', true ) ) && ( $child_image = wp_get_attachment_image_src( absint( $child_image_id ), self::$image_size ) ) ) {
 										$child_image_src = $child_image[0];
 									} elseif ( get_post_meta( $child_id, 'woovr_image', true ) ) {
 										$child_image_src = esc_url( get_post_meta( $child_id, 'woovr_image', true ) );

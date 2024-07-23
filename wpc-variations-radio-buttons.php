@@ -3,21 +3,21 @@
  * Plugin Name: WPC Variations Radio Buttons for WooCommerce
  * Plugin URI: https://wpclever.net/
  * Description: WPC Variations Radio Buttons will replace dropdown select with radio buttons for the buyer easier in selecting the variations.
- * Version: 3.5.6
+ * Version: 3.5.7
  * Author: WPClever
  * Author URI: https://wpclever.net
  * Text Domain: wpc-variations-radio-buttons
  * Domain Path: /languages/
  * Requires Plugins: woocommerce
  * Requires at least: 4.0
- * Tested up to: 6.5
+ * Tested up to: 6.6
  * WC requires at least: 3.0
- * WC tested up to: 8.9
+ * WC tested up to: 9.1
  */
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.5.6' );
+! defined( 'WOOVR_VERSION' ) && define( 'WOOVR_VERSION', '3.5.7' );
 ! defined( 'WOOVR_LITE' ) && define( 'WOOVR_LITE', __FILE__ );
 ! defined( 'WOOVR_FILE' ) && define( 'WOOVR_FILE', __FILE__ );
 ! defined( 'WOOVR_URI' ) && define( 'WOOVR_URI', plugin_dir_url( __FILE__ ) );
@@ -737,6 +737,20 @@ if ( ! function_exists( 'woovr_init' ) ) {
 						$k_a              = 'attribute_' . str_replace( 'attribute_', '', $k );
 						$df_attrs[ $k_a ] = $v;
 					}
+
+					// get default from URL
+					$df_request = [];
+
+					if ( isset( $_REQUEST ) ) {
+						foreach ( $_REQUEST as $rk => $rv ) {
+							if ( str_starts_with( $rk, 'attribute_' ) ) {
+								$k_a                = 'attribute_' . str_replace( 'attribute_', '', $rk );
+								$df_request[ $k_a ] = wc_clean( stripslashes( urldecode( $rv ) ) );
+							}
+						}
+					}
+
+					$df_attrs = array_merge( $df_attrs, $df_request );
 
 					$children = apply_filters( 'woovr_get_children', $product->get_children(), $product );
 

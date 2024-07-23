@@ -3,9 +3,9 @@ Contributors: wpclever
 Donate link: https://wpclever.net
 Tags: woocommerce, wpc, radio buttons, variation
 Requires at least: 4.0
-Tested up to: 6.5
-Version: 3.5.6
-Stable tag: 3.5.6
+Tested up to: 6.6
+Version: 3.5.7
+Stable tag: 3.5.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -49,6 +49,10 @@ Please try other plugins from us:
 4. Go to WPClever > Variations Radio Buttons to change settings
 
 == Changelog ==
+
+= 3.5.7 =
+* Updated: Optimized the code
+* Updated: Compatible with WP 6.6 & Woo 9.1
 
 = 3.5.6 =
 * Added: Filter hook 'woovr_variation_get_name'

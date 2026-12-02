@@ -2,9 +2,8 @@
 Contributors: wpclever
 Donate link: https://wpclever.net
 Tags: woocommerce, wpc, radio buttons, variation
-Tested up to: 6.7
-Version: 3.6.0
-Stable tag: 3.6.0
+Tested up to: 7.1
+Stable tag: 3.9.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +11,7 @@ WPC Variations Radio Buttons will replace dropdown select with radio buttons for
 
 == Description ==
 
-**WPC Variations Radio Buttons for WooCommerce** is a blowing hit designed especially for helping store owners bring about a more visitor-friendly interface. When it comes to choosing an option from variable products, customers now don’t have to click on each option or browse from the drop down list in order to attain product info. By adding radio buttons, all variations and all attributes will be shown at one screen only. Making decisions now is a task of much less effort now to your visitors.
+**WPC Variations Radio Buttons for WooCommerce** is a blowing hit designed especially for helping store owners bring about a more visitor-friendly interface. When it comes to choosing an option from variable products, customers now don’t have to click on each option or browse from the dropdown list in order to attain product info. By adding radio buttons, all variations and all attributes will be shown at one screen only. Making decisions now is a task of much less effort now to your visitors.
 
 = Live demo =
 
@@ -44,10 +43,66 @@ Please try other plugins from us:
 
 1. Please make sure that you installed WooCommerce
 2. Go to plugins in your dashboard and select "Add New"
-3. Search for "WPC Variations Radio Buttons", Install & Activate it
+3. Search for "WPC Variations Radio Buttons," Install & Activate it
 4. Go to WPClever > Variations Radio Buttons to change settings
 
 == Changelog ==
+
+= 3.9.3 =
+* Fixed: Selector initialization and compatibility with WPC plugins on variable products
+* Updated: Compatible with WP 7.1 & Woo 11.3
+
+= 3.9.2 =
+* Fixed: Minor CSS/JS issues in the backend
+* Updated: Compatible with WP 7.1 & Woo 11.2
+
+= 3.9.1 =
+* Fixed: Compatibility issue with Product Object Caching
+
+= 3.9.0 =
+* Updated: New interface for the settings page
+
+= 3.8.4 =
+* Updated: Optimized the code
+* Updated: Compatible with WP 7.1 & Woo 11.0
+
+= 3.8.3 =
+* Fixed: Minor CSS/JS issues in the backend
+
+= 3.8.2 =
+* Updated: Optimized the code
+
+= 3.8.1 =
+* Updated: Optimized the code
+* Updated: Compatible with WP 7.0 & Woo 10.8
+
+= 3.8.0 =
+* Updated: Optimize the code for better performance
+
+= 3.7.4 =
+* Fixed: Minor CSS/JS issues in the backend
+* Updated: Compatible with WP 6.9 & Woo 10.6
+
+= 3.7.3 =
+* Updated: Optimized the code
+* Updated: Compatible with WP 6.9 & Woo 10.4
+
+= 3.7.2 =
+* Added: Import/export settings
+
+= 3.7.1 =
+* Updated: Optimized the code
+* Updated: Compatible with WP 6.8 & Woo 10.2
+
+= 3.7.0 =
+* Added: "Order by" and "Order" option to sort variations
+
+= 3.6.2 =
+* Fixed: Minor CSS/JS issues in the backend
+
+= 3.6.1 =
+* Updated: Optimized the code
+* Updated: Compatible with WP 6.7 & Woo 9.7
 
 = 3.6.0 =
 * Updated: Optimized the code
